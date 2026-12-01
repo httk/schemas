@@ -15,7 +15,7 @@
         "object",
         "null"
     ],
-    "description": "Affine normalizer coset representatives for one crystallographic space-group setting.\n\nThe representatives are listed modulo the space group itself, so each listed operation represents an equivalence class of affine normalizer operations rather than every operation in that class.\nThis property contains representatives generated from bounded unimodular integer linear parts. It is a finite bounded representative table, not a complete infinite affine normalizer.\n\nThe `candidate_set` field belongs in this property because the listed representatives are produced from a deliberately restricted finite candidate set.\nFor this property `candidate_set` is `bounded_unimodular_integer_matrices`, meaning unimodular 3 by 3 integer matrices satisfying the recorded `bounds`.\nThe plural field `candidate_sets` is not part of the emitted data and MUST NOT be used here.\n\nThis property is one of three related normalizer tables for a setting:\n`euclidean_normalizer` holds the finite Euclidean normalizer operations obtained from cctbx,\n`orthogonal_affine_normalizer` holds the older bounded table restricted to signed-permutation linear parts,\nand this property holds the bounded table generated from unimodular integer linear parts, whose linear candidate set contains the signed-permutation set.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **normalizer\\_kind**: REQUIRED; String.\n      Kind label for this normalizer contribution.\n\n    - **representation**: REQUIRED; String.\n      Representation label for the listed data.\n\n    - **candidate\\_set**: REQUIRED; String.\n      Name of the finite linear candidate set used for generation.\n\n    - **n\\_symops**: REQUIRED; Integer.\n      Number of listed coset representatives after metric-compatibility filtering.\n      It MUST equal the length of `symops`.\n\n    - **n\\_linear\\_parts**: REQUIRED; Integer.\n      Number of distinct exact linear matrix parts represented in `symops`.\n      This count ignores translation differences and can be smaller than `n_symops`.\n\n    - **n\\_raw\\_candidates**: REQUIRED; Integer.\n      Number of accepted affine normalizer candidates generated before quotienting by the space group and metric filtering; the candidate list itself is not stored.\n\n    - **n\\_unique\\_candidates**: OPTIONAL; Integer.\n      Legacy count of unique affine candidates before quotienting by the space group.\n      The current canonical-coset composition does not emit this field; it is retained to describe older records.\n\n    - **n\\_coset\\_representatives**: REQUIRED; Integer.\n      Number of non-trivial coset representatives before metric-compatibility filtering.\n\n    - **bounds**: REQUIRED; Dictionary.\n      Simple numerical bounds defining the bounded unimodular integer candidate matrices.\n\n    - **symops**: REQUIRED; List of dictionaries.\n      Listed affine normalizer coset representatives.\n      Each item follows `/defs/v0.1/properties/symmetry/basis_transform`.\n      Each item MUST carry `compatible_systems`, the list of reference-setting metric families (transported to the actual setting's basis) whose every metric tensor is preserved by the representative's linear part.\n\nFor the infinite space group G, an affine map A normalizes G when `A*G*A^-1 = G`, including its full translation lattice.\nRepresentatives differing by multiplication by an element of G describe the same coset.\nThe identity coset G itself is omitted, but a nonzero pure translation can represent a nontrivial coset and MUST NOT be discarded just because its matrix is identity.\nContinuous origin shifts are represented separately by `continuous_normalizer`; this finite list is not all of `N_A(G)/G`.\nA nonempty `compatible_systems` list means the linear part preserves every metric in at least one listed reference-setting family after transport to the recorded Hall basis.\nIt need not preserve the actual setting's general metric; that distinction is recorded by `affine_transformation.is_orthogonal`.\nThe signed-permutation candidate set is contained in the bounded integer candidate set, but independently chosen coset representatives need not appear as identical affine matrices and vectors in both lists.\n\nThe example is the nontrivial half-cell origin-shift coset for Pm-3m (No. 221); multiplication by inversion in the space group explains the displayed linear part `-I`.",
+    "description": "Affine normalizer coset representatives for one crystallographic space-group setting.\n\nThe representatives are listed modulo the space group G and the continuous normalizer translations, so each listed operation represents an equivalence class of affine normalizer operations rather than every operation in that class.\nA coset can be listed with more than one representative (metric witnesses, see `compatible_systems`); the records of one coset share its `coset_id`.\nThis property contains representatives generated from bounded unimodular integer linear parts. It is a finite bounded representative table, not a complete infinite affine normalizer.\n\nThe `candidate_set` field belongs in this property because the listed representatives are produced from a deliberately restricted finite candidate set.\nFor this property `candidate_set` is `bounded_unimodular_integer_matrices`, meaning unimodular 3 by 3 integer matrices satisfying the recorded `bounds`.\nThe plural field `candidate_sets` is not part of the emitted data and MUST NOT be used here.\n\nThis property is one of three related normalizer tables for a setting:\n`euclidean_normalizer` holds the finite Euclidean normalizer operations obtained from cctbx,\n`orthogonal_affine_normalizer` holds the older bounded table restricted to signed-permutation linear parts,\nand this property holds the bounded table generated from unimodular integer linear parts, whose linear candidate set contains the signed-permutation set.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **normalizer\\_kind**: REQUIRED; String.\n      Kind label for this normalizer contribution.\n\n    - **representation**: REQUIRED; String.\n      Representation label for the listed data.\n\n    - **candidate\\_set**: REQUIRED; String.\n      Name of the finite linear candidate set used for generation.\n\n    - **n\\_symops**: REQUIRED; Integer.\n      Number of listed coset records after metric-compatibility filtering.\n      It MUST equal the length of `symops`.\n      It counts records, not cosets: a coset is listed once per metric witness.\n\n    - **n\\_distinct\\_cosets**: REQUIRED; Integer.\n      Number of cosets listed in `symops`.\n      It MUST equal the number of distinct `coset_id` values in `symops` and is at most `n_symops`.\n\n    - **n\\_linear\\_parts**: REQUIRED; Integer.\n      Number of distinct exact linear matrix parts represented in `symops`.\n      This count ignores translation differences and can be smaller than `n_symops`.\n\n    - **n\\_raw\\_candidates**: REQUIRED; Integer.\n      Number of accepted affine normalizer candidates generated before quotienting by the space group and metric filtering; the candidate list itself is not stored.\n\n    - **n\\_unique\\_candidates**: OPTIONAL; Integer.\n      Legacy count of unique affine candidates before quotienting by the space group.\n      The current canonical-coset composition does not emit this field; it is retained to describe older records.\n\n    - **n\\_coset\\_representatives**: REQUIRED; Integer.\n      Number of non-trivial cosets found by the bounded search before metric-compatibility filtering, one representative each.\n      It MUST equal `n_coset_representatives_before_metric_filter`, the explicit name under which the same number is repeated.\n\n    - **n\\_coset\\_representatives\\_before\\_metric\\_filter**: REQUIRED; Integer.\n      The same number as `n_coset_representatives`.\n\n    - **search\\_hall\\_entry**: REQUIRED; String.\n      Hall entry of the reference setting of the space-group type in which the search was done.\n\n    - **metric\\_filter**: REQUIRED; String.\n      Human-readable statement of the metric-compatibility filter applied to the listed cosets.\n\n    - **bounds**: REQUIRED; Dictionary.\n      Simple numerical bounds defining the bounded unimodular integer candidate matrices, together with the basis (`basis`) in which they apply.\n\n    - **symops**: REQUIRED; List of dictionaries.\n      Listed affine normalizer coset representatives.\n      Each item follows `/defs/v0.1/properties/symmetry/basis_transform`.\n      Each item MUST carry `compatible_systems`, the list of reference-setting metric families (transported to the actual setting's basis) whose every metric tensor is preserved by the representative's linear part.\n\nFor the infinite space group G, an affine map A normalizes G when `A*G*A^-1 = G`, including its full translation lattice.\nRepresentatives differing by multiplication by an element of G, combined with a continuous normalizer translation, describe the same coset; a pure rotation is therefore not listed for a polar group whose own screw or glide operation has the same linear part.\nThe search is done once per space-group type, in the reference setting named by `search_hall_entry`; the records of any other setting are the conjugates of the reference-setting records through the published setting transform (`hall_to_it_std_transform`), record by record, so all settings of a type have the same cosets, counts, `coset_id` values and annotations.\nThe identity coset G itself is omitted, but a nonzero pure translation can represent a nontrivial coset and MUST NOT be discarded just because its matrix is identity.\nContinuous origin shifts are represented separately by `continuous_normalizer`; this finite list is not all of `N_A(G)/G`.\nOnly cosets containing an operation that preserves at least one of the seven reference metric families (triclinic to cubic, in reference-setting axes) are listed, which is exactly the cosets with a linear part in the cubic or hexagonal holohedry of the reference axes.\nFor orthorhombic and higher symmetry this is the complete affine normalizer modulo G and the continuous translations; for triclinic and monoclinic groups the affine normalizer is infinite and the other cosets are omitted (`n_coset_representatives_before_metric_filter` counts the cosets found before the filter).\nThe `compatible_systems` list of a record is exactly the set of reference-setting families preserved by its own linear part after transport to the recorded Hall basis.\nA coset is listed with as many records as are needed for every family preserved by some element of the coset to appear in the `compatible_systems` of a record that preserves it; the first record of a coset preserves the most families.\nThe linear part of a record need not preserve the actual setting's general metric; that distinction is recorded by `affine_transformation.is_orthogonal`, which is the same for every record of a coset.\nThe signed-permutation candidate set is contained in the bounded integer candidate set, but independently chosen coset representatives need not appear as identical affine matrices and vectors in both lists.\n\nThe example is the nontrivial half-cell origin-shift coset for Pm-3m (No. 221); multiplication by inversion in the space group explains the displayed linear part `-I`.",
     "properties": {
         "normalizer_kind": {
             "x-optimade-type": "string",
@@ -78,6 +78,15 @@
                 2
             ]
         },
+        "n_distinct_cosets": {
+            "x-optimade-type": "integer",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "integer",
+                "null"
+            ],
+            "description": "Number of cosets listed in `symops`: the number of distinct `coset_id` values among its records.\nIt is at most `n_symops`, which counts the records, and smaller wherever a coset is listed with several metric witnesses."
+        },
         "n_linear_parts": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/transformations/n_linear_parts",
             "title": "Number of linear parts",
@@ -125,7 +134,41 @@
                 "integer",
                 "null"
             ],
-            "description": "Number of non-trivial coset representatives before metric-compatibility filtering."
+            "description": "Number of non-trivial cosets (modulo the space group and the continuous normalizer translations) found by the bounded search before metric-compatibility filtering, one representative each.\nIt equals `n_coset_representatives_before_metric_filter`, which repeats the same number under an explicit name; it is not the length of `symops`, which counts listed records after the filter."
+        },
+        "n_coset_representatives_before_metric_filter": {
+            "x-optimade-type": "integer",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "integer",
+                "null"
+            ],
+            "description": "Number of non-trivial cosets (modulo the space group and the continuous normalizer translations) found by the bounded search before metric-compatibility filtering, one representative each.\n\n**Requirements/Conventions**:\n\n- It MUST equal `n_coset_representatives`, of which it is the explicit name, and the `n_coset_representatives_before_metric_filter` of the corresponding search in `affine_normalizer_coset_data` (`candidate_sets`).\n- It is at least `n_distinct_cosets`; it is larger only where the metric filter removed cosets, which happens only for triclinic and monoclinic groups.\n- It counts cosets of the search in the reference setting (`search_hall_entry`) and is the same for every setting of the space-group type."
+        },
+        "search_hall_entry": {
+            "x-optimade-type": "string",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Hall entry of the reference setting of the space-group type in which the coset search was done.\n\n**Requirements/Conventions**:\n\n- It is the IT-standard Hall setting of the type, i.e. `to_hall_entry` of the setting's `hall_to_it_std_transform`, and is the same for every setting of the type.\n- The records of a setting other than this one are not searched independently: they are the conjugates of the reference-setting records through the published setting transform, record by record.\n  \"Reference-setting axes\" in `compatible_systems` and `bounds` means the axes reached through that transform.",
+            "examples": [
+                "p_4",
+                "-p_2ybc"
+            ]
+        },
+        "metric_filter": {
+            "x-optimade-type": "string",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "Human-readable statement of the metric-compatibility filter applied to the listed cosets and of how many records a coset gets.\nIt is informational: the filter is the one specified in the description of this property and of `compatible_systems`.\nThe current generator writes one fixed text for every record, given as the example.",
+            "examples": [
+                "Listed representatives preserve at least one of the seven reference metric families in reference-setting axes (see compatible_systems); cosets without such an operation are omitted. A coset is listed once for each representative needed to advertise every family that one of its elements preserves (records sharing a coset_id)."
+            ]
         },
         "bounds": {
             "x-optimade-type": "dictionary",
@@ -153,6 +196,19 @@
                         "null"
                     ],
                     "description": "Maximum absolute entry value allowed in candidate matrices."
+                },
+                "basis": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Basis in which the bounds apply.\nThe value `reference_setting` means the axes of the reference setting named by `search_hall_entry`, in which the search was done; in a non-reference setting the stored linear parts are conjugates of the bounded matrices and need not satisfy the bounds themselves.\nThe current generator always writes `reference_setting`.",
+                    "enum": [
+                        "reference_setting",
+                        null
+                    ]
                 }
             }
         },
@@ -180,7 +236,7 @@
                     "object",
                     "null"
                 ],
-                "description": "One crystallographic transform between coordinate descriptions, settings, cells, or related group embeddings.\n\nThe affine map itself is stored in the embedded `affine_transformation` field.\nThe parent property defines the source and target coordinate systems and the precise role of the transform.\nFor a subgroup embedding the convention is `x_G = P*x_H + p`, where `P = affine_transformation.matrix` and `p = affine_transformation.vector`.\nThe columns of `P` are the subgroup cell vectors expressed in the parent fractional basis, and `p` is the subgroup origin expressed in that basis.\nThus conversion of parent coordinates to subgroup coordinates uses `x_H = P^-1*(x_G-p)`, not the forward affine map.\nUseful, for example, for representing setting changes, subgroup embeddings, isomorphic subgroup transforms, normalizer representatives, and same-space-group affine images.\nThis property is not limited to symmetry operations within one fixed setting; the matrix may be non-orthogonal or have determinant different from one when the transform changes cell or basis.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **affine\\_transformation**: REQUIRED; Dictionary.\n      Exact affine map for the transform, using exact rational matrix and vector entries.\n      The coordinate convention and source/target interpretation are supplied by the parent property.\n\n    - **index**: OPTIONAL; Integer or null.\n      Index metadata whose interpretation is defined by the parent property.\n      Common uses include the subgroup index for subgroup embeddings, the cell index for isomorphic subgroup transforms, or an ordinal representative index in a finite transform table.\n\n    - **subgroup\\_type**: OPTIONAL; String.\n      Translation/point-symmetry classification when supplied for a subgroup embedding.\n      The value MUST be `t` for a translationengleiche subgroup or `k` for a klassengleiche subgroup.\n      It MUST be omitted for identity embeddings and general subgroups that lose both translations and point symmetry, and for transforms that are not subgroup embeddings.\n      Presence of `t` or `k` alone does not certify maximality; the containing relation table supplies that information.\n\n    - **k\\_subtype**: OPTIONAL; String or null.\n      Klassengleiche subtype when the transform describes a klassengleiche subgroup relation.\n      The value MUST be `loss_of_centering_translation` or `enlarged_unit_cell` for klassengleiche relations and null or omitted otherwise.\n\n    - **compatible\\_systems**: OPTIONAL; List of strings.\n      Reference-setting metric families whose every metric tensor is preserved by the linear part after transport to the actual setting basis.\n      This is used for bounded affine normalizer representatives.\n\n    - **operation\\_kind**: OPTIONAL; String.\n      Categorical label for normalizer-type representatives.\n      The value MUST be `euclidean` for Euclidean normalizer operations, `orthogonal_affine` for the signed-permutation affine normalizer subset, or `affine` for the bounded unimodular affine normalizer table.\n      It MUST be omitted when the transform is a setting transform, subgroup embedding, or other transform for which no normalizer operation class applies.\n\n    - **wyckoff\\_splitting**: OPTIONAL; List.\n      Wyckoff-position splitting metadata induced by the transform when available.\n      The list is grouped by explicit parent Wyckoff letter.\n\n    - **criteria**: OPTIONAL; List.\n      Backward-lift constraint metadata induced by the transform when available.\n      The list is grouped by explicit parent Wyckoff letter.",
+                "description": "One crystallographic transform between coordinate descriptions, settings, cells, or related group embeddings.\n\nThe affine map itself is stored in the embedded `affine_transformation` field.\nThe parent property defines the source and target coordinate systems and the precise role of the transform.\nFor a subgroup embedding the convention is `x_G = P*x_H + p`, where `P = affine_transformation.matrix` and `p = affine_transformation.vector`.\nThe columns of `P` are the subgroup cell vectors expressed in the parent fractional basis, and `p` is the subgroup origin expressed in that basis.\nThus conversion of parent coordinates to subgroup coordinates uses `x_H = P^-1*(x_G-p)`, not the forward affine map.\nUseful, for example, for representing setting changes, subgroup embeddings, isomorphic subgroup transforms, normalizer representatives, and same-space-group affine images.\nThis property is not limited to symmetry operations within one fixed setting; the matrix may be non-orthogonal or have determinant different from one when the transform changes cell or basis.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **affine\\_transformation**: REQUIRED; Dictionary.\n      Exact affine map for the transform, using exact rational matrix and vector entries.\n      The coordinate convention and source/target interpretation are supplied by the parent property.\n\n    - **index**: OPTIONAL; Integer or null.\n      Index metadata whose interpretation is defined by the parent property.\n      Common uses include the subgroup index for subgroup embeddings, the cell index for isomorphic subgroup transforms, or an ordinal representative index in a finite transform table.\n\n    - **subgroup\\_type**: OPTIONAL; String.\n      Translation/point-symmetry classification when supplied for a subgroup embedding.\n      The value MUST be `t` for a translationengleiche subgroup or `k` for a klassengleiche subgroup.\n      It MUST be omitted for identity embeddings and general subgroups that lose both translations and point symmetry, and for transforms that are not subgroup embeddings.\n      Presence of `t` or `k` alone does not certify maximality; the containing relation table supplies that information.\n\n    - **k\\_subtype**: OPTIONAL; String or null.\n      Klassengleiche subtype when the transform describes a klassengleiche subgroup relation.\n      The value MUST be `loss_of_centering_translation` or `enlarged_unit_cell` for klassengleiche relations and null or omitted otherwise.\n\n    - **conjugacy\\_class**: OPTIONAL; Integer.\n      1-based ordinal of the conjugacy class, under the parent group, of the maximal subgroups that the transform represents within its relation (parent, subgroup type, `index`).\n      Present on B\u00e4rnighausen subgroup transforms and on backward-lift transforms, where it joins the criteria to the B\u00e4rnighausen record they belong to.\n\n    - **n\\_conjugate\\_subgroups**: OPTIONAL; Integer.\n      Number of subgroups in the conjugacy class identified by `conjugacy_class`.\n\n    - **is\\_maximal**: OPTIONAL; Boolean.\n      Whether the subgroup described by an isomorphic-subgroup transform is a maximal subgroup of the parent.\n\n    - **coset\\_id**: OPTIONAL; Integer.\n      Identifier of the affine-normalizer coset represented by a normalizer coset record; records with the same value represent the same coset.\n\n    - **compatible\\_systems**: OPTIONAL; List of strings.\n      Reference-setting metric families whose every metric tensor is preserved by the linear part of this very record after transport to the actual setting basis.\n      This is used for bounded affine normalizer representatives.\n\n    - **operation\\_kind**: OPTIONAL; String.\n      Categorical label for normalizer-type representatives.\n      The value MUST be `euclidean` for Euclidean normalizer operations, `orthogonal_affine` for the signed-permutation affine normalizer subset, or `affine` for the bounded unimodular affine normalizer table.\n      It MUST be omitted when the transform is a setting transform, subgroup embedding, or other transform for which no normalizer operation class applies.\n\n    - **wyckoff\\_splitting**: OPTIONAL; List.\n      Wyckoff-position splitting metadata induced by the transform when available.\n      The list is grouped by explicit parent Wyckoff letter.\n\n    - **criteria**: OPTIONAL; List.\n      Backward-lift constraint metadata induced by the transform when available.\n      The list is grouped by explicit parent Wyckoff letter.",
                 "properties": {
                     "affine_transformation": {
                         "$id": "https://schemas.httk.org/defs/v0.1/properties/symmetry/affine_transformation",
@@ -411,6 +467,58 @@
                             null
                         ]
                     },
+                    "conjugacy_class": {
+                        "x-optimade-type": "integer",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "1-based ordinal of the conjugacy class, under the parent group G, of the maximal subgroups represented by this subgroup transform within its relation (G, H, `index`), where H is the space-group type of the subgroup.\n\n**Requirements/Conventions**:\n\n- Two subgroups of G are in the same class exactly when one is the image of the other under an operation of G, lattice translations included.\n  Subgroups related only by an element of the affine normalizer of G that is not in G are in different classes: for a structure with a given cell they are different symmetry reductions, in general with different Wyckoff splittings.\n- Every maximal subgroup of G of type H and the given index is obtained by conjugating the subgroup of exactly one record with an operation of G.\n- The classes of one relation are numbered 1, 2, ..., `n_subgroup_conjugacy_classes` of the corresponding `maximal_subgroup_relations` record, without gaps, and the transforms of one target are ordered by (`index`, `conjugacy_class`).\n- Class 1 is the representative whose transformation agrees with the International Tables subgroup listing where there is one; the further classes follow in a deterministic order without further meaning.\n- In `baernighausen` the field is present on every record, and a Hall-setting record keeps the ordinal of the standard-setting record it is transported from.\n  In `backward_lift_criteria` it identifies, together with the parent IT number, `target_it_number` and `index`, the `baernighausen` record whose splitting the criteria refer to; the first three alone do not identify a record.\n- It MUST be omitted on transforms that are not maximal-subgroup embeddings of a B\u00e4rnighausen table.\n\nExample: Pnma (No. 62) has two classes of index-2 subgroups of type P2\u2081/c (P2\u2081/n11 and P112\u2081/a), with `conjugacy_class` 1 and 2.",
+                        "examples": [
+                            1,
+                            2
+                        ]
+                    },
+                    "n_conjugate_subgroups": {
+                        "x-optimade-type": "integer",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Number of subgroups in the conjugacy class, under the parent group G, of the subgroup described by this transform.\n\n**Requirements/Conventions**:\n\n- It is the number of distinct subgroups obtained by conjugating the listed subgroup with the operations of G, lattice translations included, i.e. the index of the normalizer of the subgroup in G; it is 1 exactly when the subgroup is normal in G.\n- It is present together with `conjugacy_class` and MUST be omitted where that field is.\n\nExamples: 1 for P-1 (No. 2) to P1 (index 2); 3 for each of the three classes of index-3 subgroups of Pnma of the same type (cell tripled along one axis).",
+                        "examples": [
+                            1,
+                            3
+                        ]
+                    },
+                    "is_maximal": {
+                        "x-optimade-type": "boolean",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the subgroup H described by an isomorphic-subgroup transform is a maximal subgroup of the parent G: H is a proper subgroup and no subgroup lies strictly between H and G.\n\n**Requirements/Conventions**:\n\n- It is present on every record of `isomorphic_subgroups` and MUST be omitted elsewhere.\n- An isomorphic subgroup has the full point group of G, so H is maximal exactly when no lattice that is invariant under the point group lies strictly between the translation lattices of H and G; the value is decided by that criterion, not by the index.\n- Subgroups of index 2, 3, 5 and 7 are always maximal, those of index 6 and 8 never, and those of index 4 and 9 in some cases only.\n- The index-1 record describes G itself and has the value false.\n\nExample: in P4 (No. 75) the index-9 subgroup with a' = 3a, b' = 3b is maximal (true), while the one with c' = 9c is not (false).",
+                        "examples": [
+                            true,
+                            false
+                        ]
+                    },
+                    "coset_id": {
+                        "x-optimade-type": "integer",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "integer",
+                            "null"
+                        ],
+                        "description": "Identifier of the affine-normalizer coset that a normalizer coset record represents.\n\nThe cosets are those of the affine normalizer of the space group G modulo G and the continuous normalizer translations.\nTwo records of one setting have the same `coset_id` exactly when they differ by an operation of G combined with a continuous normalizer translation, i.e. when they represent the same coset.\n\n**Requirements/Conventions**:\n\n- It is the zero-based ordinal of the coset among the distinct cosets of the bounded unimodular-integer list (`affine_normalizer_cosets`, or `symops` of `affine_normalizer`), from 0 to `n_distinct_cosets` - 1.\n  The cosets are numbered in the order of the `xyz` of their first record in the reference setting in which the search is done (`search_hall_entry`).\n- The signed-permutation list (`orthogonal_affine_normalizer_cosets`, or `symops` of `orthogonal_affine_normalizer`) uses the same identifiers for the same cosets and need not contain every identifier.\n- Every setting of a space-group type lists the conjugates of the reference-setting records record by record, so a coset has the same identifier in every setting of the type.\n- It is not a list position: a coset is listed once per metric witness (see `compatible_systems`), all its records carry its identifier, and both lists are ordered by `coset_id`.\n  Consumers MUST select or group records by the value of `coset_id`.\n  To use one operation per coset, take the first record of each `coset_id`; to filter on a target metric family, take per `coset_id` the first record whose `compatible_systems` lists it.\n- It is present on every affine-normalizer coset record and MUST be omitted elsewhere.\n\nExample: P4 (No. 75) lists 11 records for 7 cosets, with the identifiers 0, 1, 1, 2, 3, 3, 4, 5, 5, 6, 6.",
+                        "examples": [
+                            0,
+                            6
+                        ]
+                    },
                     "compatible_systems": {
                         "x-optimade-type": "list",
                         "x-optimade-unit": "inapplicable",
@@ -418,7 +526,7 @@
                             "array",
                             "null"
                         ],
-                        "description": "Crystal metric families, named by reference-setting crystal system, whose metric tensors are all preserved by the transform.\nEach family is the full linear space of metric tensors of that crystal system in the reference setting (including unconstrained cross terms), transported to the basis of the actual setting.\nMonoclinic reference metrics use unique axis b; trigonal and hexagonal reference metrics both use hexagonal axes with a = b and gamma = 120 degrees.\nThese labels describe the tested metric families, not a reassignment of the space group's crystal system or the accidental metric symmetry of a particular specimen.",
+                        "description": "Crystal metric families, named by reference-setting crystal system, whose metric tensors are all preserved by the linear part of this record.\nEach family is the full linear space of metric tensors of that crystal system in the reference setting (including unconstrained cross terms), transported to the basis of the actual setting.\nMonoclinic reference metrics use unique axis b; trigonal and hexagonal reference metrics both use hexagonal axes with a = b and gamma = 120 degrees.\nThese labels describe the tested metric families, not a reassignment of the space group's crystal system or the accidental metric symmetry of a particular specimen.\nThe list is exactly the set of families preserved by the stored matrix, in the order triclinic to cubic.\nOther elements of the same affine-normalizer coset have other linear parts and can preserve other families; a coset is therefore listed with further records (same `coset_id`) until every family preserved by some element of the coset is listed by a record whose own matrix preserves it.\nThe first record of a coset is the element preserving the most families, and a further record is added only for a family that no earlier record of the coset lists.",
                         "items": {
                             "x-optimade-type": "string",
                             "x-optimade-unit": "inapplicable",
@@ -651,7 +759,7 @@
                             "array",
                             "null"
                         ],
-                        "description": "Backward-lift constraints for each parent Wyckoff position under this particular subgroup embedding.\nFor a fixed parent entry, every constraint MUST hold on the assigned subgroup representative coordinates modulo integer cell translations.\nThese are geometric coordinate conditions, conditional on the specified split roles and their Wyckoff branches; chemical species, occupancies, and matching an entire structure require separate checks.\nAn empty `constraints` list means no additional equations beyond the selected subgroup branches; it does not mean that no split roles are needed.\nThe first example is the generated I4/mmm (139) to P4/mmm (123) index-2 embedding: parent `a` splits into `a` and `d` with no equations, and parent `n` splits into `s` and `t` whose x and z coordinates must differ by 1/2 modulo 1.",
+                        "description": "Backward-lift constraints for each parent Wyckoff position under this particular subgroup embedding.\nFor a fixed parent entry, every constraint MUST hold on the assigned subgroup representative coordinates modulo integer cell translations.\nThese are geometric coordinate conditions, conditional on the specified split roles and their Wyckoff branches; chemical species, occupancies, and matching an entire structure require separate checks.\nAn empty `constraints` list means no additional equations beyond the selected subgroup branches; it does not mean that no split roles are needed.\nThe constraints of one parent are a minimal basis in a canonical form, and the rows are equations on particular branch representatives rather than on arbitrary representatives of the subgroup orbits; the basis, the canonical form and the procedure for evaluating the rows are specified in `/defs/v0.1/properties/transformations/backward_lift_criteria`.\nThe first two examples are the `baernighausen` and `backward_lift_criteria` records of the generated I4/mmm (139) to P4/mmm (123) index-2 embedding (class 1, parents `a` and `n` shown): parent `a` splits into `a` and `d` with no equations, and parent `n` splits into `s` and `t` with the two rows `q_s.z - q_t.z = 1/2` and `q_s.y - q_t.x = 1/2` (mod 1).",
                         "items": {
                             "x-optimade-type": "dictionary",
                             "x-optimade-unit": "inapplicable",
@@ -825,31 +933,8 @@
                         "index": 2,
                         "subgroup_type": "k",
                         "k_subtype": "loss_of_centering_translation",
-                        "affine_transformation": {
-                            "matrix": [
-                                [
-                                    "1",
-                                    "0",
-                                    "0"
-                                ],
-                                [
-                                    "0",
-                                    "1",
-                                    "0"
-                                ],
-                                [
-                                    "0",
-                                    "0",
-                                    "1"
-                                ]
-                            ],
-                            "vector": [
-                                "0",
-                                "0",
-                                "0"
-                            ],
-                            "xyz": "x,y,z"
-                        },
+                        "conjugacy_class": 1,
+                        "n_conjugate_subgroups": 1,
                         "wyckoff_splitting": [
                             {
                                 "parent": "a",
@@ -909,17 +994,17 @@
                                 "splits": [
                                     {
                                         "letter": "s",
-                                        "xyz": "x,0,z",
+                                        "xyz": "0,-x,-z",
                                         "affine": [
                                             [
+                                                "1",
                                                 "0",
-                                                "-1",
                                                 "0",
                                                 "0"
                                             ],
                                             [
-                                                "-1",
                                                 "0",
+                                                "-1",
                                                 "0",
                                                 "0"
                                             ],
@@ -958,6 +1043,34 @@
                                 ]
                             }
                         ],
+                        "affine_transformation": {
+                            "matrix": [
+                                [
+                                    "1",
+                                    "0",
+                                    "0"
+                                ],
+                                [
+                                    "0",
+                                    "1",
+                                    "0"
+                                ],
+                                [
+                                    "0",
+                                    "0",
+                                    "1"
+                                ]
+                            ],
+                            "vector": [
+                                "0",
+                                "0",
+                                "0"
+                            ]
+                        }
+                    },
+                    {
+                        "index": 2,
+                        "conjugacy_class": 1,
                         "criteria": [
                             {
                                 "parent": "a",
@@ -1011,8 +1124,8 @@
                                         "coeffs": [
                                             [
                                                 [
-                                                    "1",
                                                     "0",
+                                                    "1",
                                                     "0"
                                                 ]
                                             ],
@@ -1030,9 +1143,62 @@
                                     }
                                 ]
                             }
-                        ]
+                        ],
+                        "affine_transformation": {
+                            "matrix": [
+                                [
+                                    "1",
+                                    "0",
+                                    "0"
+                                ],
+                                [
+                                    "0",
+                                    "1",
+                                    "0"
+                                ],
+                                [
+                                    "0",
+                                    "0",
+                                    "1"
+                                ]
+                            ],
+                            "vector": [
+                                "0",
+                                "0",
+                                "0"
+                            ]
+                        }
                     },
                     {
+                        "index": 2,
+                        "is_maximal": true,
+                        "affine_transformation": {
+                            "matrix": [
+                                [
+                                    "1",
+                                    "-1",
+                                    "0"
+                                ],
+                                [
+                                    "1",
+                                    "1",
+                                    "0"
+                                ],
+                                [
+                                    "0",
+                                    "0",
+                                    "1"
+                                ]
+                            ],
+                            "vector": [
+                                "0",
+                                "0",
+                                "0"
+                            ]
+                        }
+                    },
+                    {
+                        "coset_id": 6,
                         "affine_transformation": {
                             "matrix": [
                                 [
@@ -1081,15 +1247,21 @@
             "representation": "coset_representatives",
             "candidate_set": "bounded_unimodular_integer_matrices",
             "n_symops": 1,
+            "n_distinct_cosets": 1,
             "n_linear_parts": 1,
             "n_raw_candidates": 96,
             "n_coset_representatives": 1,
+            "n_coset_representatives_before_metric_filter": 1,
+            "search_hall_entry": "-p_4_2_3",
+            "metric_filter": "Listed representatives preserve at least one of the seven reference metric families in reference-setting axes (see compatible_systems); cosets without such an operation are omitted. A coset is listed once for each representative needed to advertise every family that one of its elements preserves (records sharing a coset_id).",
             "bounds": {
                 "det_abs": 1,
-                "max_abs_linear_entry": 1
+                "max_abs_linear_entry": 1,
+                "basis": "reference_setting"
             },
             "symops": [
                 {
+                    "coset_id": 0,
                     "compatible_systems": [
                         "triclinic",
                         "monoclinic",

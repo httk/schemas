@@ -6,10 +6,10 @@ This page documents an [OPTIMADE](https://www.optimade.org/) [Property Definitio
 **Definition name:** `maximal_subgroup_relations`
 
 **Property name:** Maximal subgroup relations  
-**Description:** Maximal non-isomorphic subgroup relations for International Tables space-group types.  
+**Description:** Maximal subgroup relations for International Tables space-group types, projected to subgroup type, index and kind.  
 **Type:** list  
 
-Each list item describes all known maximal non-isomorphic subgroup relations for one supergroup IT number.
+Each list item lists the maximal subgroup relations of one supergroup IT number.
 The supergroup IT number is stored in `supergroup_it_number` rather than as a JSON dictionary key.
 
 **Requirements/Conventions**:
@@ -17,16 +17,21 @@ The supergroup IT number is stored in `supergroup_it_number` rather than as a JS
 - It MUST be a list of dictionaries.
 - Each dictionary MUST contain `supergroup_it_number`, an International Tables space-group number.
 - Each dictionary MUST contain `relations`, a list of subgroup-relation records for that supergroup.
-- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, and optional klassengleiche subtype.
+- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, klassengleiche subtype (null for `t`) and the number of conjugacy classes of such subgroups.
+- There is one relation record per (subgroup type, `index`, `subgroup_type`, `k_subtype`) that occurs among the maximal subgroups of the supergroup.
 
 A maximal subgroup H of G is proper and admits no intermediate subgroup K with `H < K < G`.
-These records project the relation to space-group type, index, and t/k classification; they do not contain basis/origin transforms or enumerate inequivalent embeddings with the same type and index.
-Non-isomorphic means the parent and subgroup have different space-group types; same-type finite-index embeddings are covered separately by `isomorphic_subgroups`.
-Use a corresponding `baernighausen` transform and its splitting maps when coordinates are required.
+The table lists all translationengleiche maximal subgroups and the klassengleiche ones of index 2, 3, 4, 5, 7 and 9, isomorphic subgroups (H of the same type as G) included; no maximal subgroup has index 6 or 8.
+Maximal isomorphic subgroups of higher prime index exist for every space group, form infinite series, and are outside the table.
+The subgroups are constructed explicitly (all maximal point-group subgroups, all maximal invariant sublattices with every choice of translation cosets) and every constructed subgroup is classified, so a relation within this scope is never omitted.
+One relation record stands for all maximal subgroups of that type, index and kind; `n_subgroup_conjugacy_classes` counts their conjugacy classes under G, and the `baernighausen` table of G holds one transform per class, with its basis/origin transformation and Wyckoff splitting.
+The isomorphic relations agree with the `is_maximal` records of `isomorphic_subgroups`: a type has a record with `is_maximal` true at an index exactly when its relations list it as its own klassengleiche subgroup of that index.
+The two tables count with different equivalences (conjugation by G here, conjugation by the Euclidean normalizer there), so the number of such `isomorphic_subgroups` records of an index is at most `n_subgroup_conjugacy_classes`.
+Maximal subgroups of the enantiomorphic type (P4₁ ⊃ P4₃) are listed here as a different subgroup type.
 
 **Examples:**
 
-- `[{"supergroup_it_number": 5, "relations": [{"subgroup_it_number": 1, "index": 2, "subgroup_type": "t"}, {"subgroup_it_number": 3, "index": 2, "subgroup_type": "k", "k_subtype": "loss_of_centering_translation"}]}]`
+- `[{"supergroup_it_number": 62, "relations": [{"subgroup_it_number": 11, "index": 2, "subgroup_type": "t", "n_subgroup_conjugacy_classes": 1}, {"subgroup_it_number": 14, "index": 2, "subgroup_type": "t", "n_subgroup_conjugacy_classes": 2}, {"subgroup_it_number": 62, "index": 3, "subgroup_type": "k", "k_subtype": "enlarged_unit_cell", "n_subgroup_conjugacy_classes": 3}]}]`
 
 **Formats:** [[JSON](maximal_subgroup_relations.json)] [[MD](maximal_subgroup_relations.md)]
 
@@ -50,7 +55,7 @@ Use a corresponding `baernighausen` transform and its splitting maps when coordi
         "array",
         "null"
     ],
-    "description": "Maximal non-isomorphic subgroup relations for International Tables space-group types.\n\nEach list item describes all known maximal non-isomorphic subgroup relations for one supergroup IT number.\nThe supergroup IT number is stored in `supergroup_it_number` rather than as a JSON dictionary key.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary MUST contain `supergroup_it_number`, an International Tables space-group number.\n- Each dictionary MUST contain `relations`, a list of subgroup-relation records for that supergroup.\n- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, and optional klassengleiche subtype.\n\nA maximal subgroup H of G is proper and admits no intermediate subgroup K with `H < K < G`.\nThese records project the relation to space-group type, index, and t/k classification; they do not contain basis/origin transforms or enumerate inequivalent embeddings with the same type and index.\nNon-isomorphic means the parent and subgroup have different space-group types; same-type finite-index embeddings are covered separately by `isomorphic_subgroups`.\nUse a corresponding `baernighausen` transform and its splitting maps when coordinates are required.",
+    "description": "Maximal subgroup relations for International Tables space-group types, projected to subgroup type, index and kind.\n\nEach list item lists the maximal subgroup relations of one supergroup IT number.\nThe supergroup IT number is stored in `supergroup_it_number` rather than as a JSON dictionary key.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary MUST contain `supergroup_it_number`, an International Tables space-group number.\n- Each dictionary MUST contain `relations`, a list of subgroup-relation records for that supergroup.\n- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, klassengleiche subtype (null for `t`) and the number of conjugacy classes of such subgroups.\n- There is one relation record per (subgroup type, `index`, `subgroup_type`, `k_subtype`) that occurs among the maximal subgroups of the supergroup.\n\nA maximal subgroup H of G is proper and admits no intermediate subgroup K with `H < K < G`.\nThe table lists all translationengleiche maximal subgroups and the klassengleiche ones of index 2, 3, 4, 5, 7 and 9, isomorphic subgroups (H of the same type as G) included; no maximal subgroup has index 6 or 8.\nMaximal isomorphic subgroups of higher prime index exist for every space group, form infinite series, and are outside the table.\nThe subgroups are constructed explicitly (all maximal point-group subgroups, all maximal invariant sublattices with every choice of translation cosets) and every constructed subgroup is classified, so a relation within this scope is never omitted.\nOne relation record stands for all maximal subgroups of that type, index and kind; `n_subgroup_conjugacy_classes` counts their conjugacy classes under G, and the `baernighausen` table of G holds one transform per class, with its basis/origin transformation and Wyckoff splitting.\nThe isomorphic relations agree with the `is_maximal` records of `isomorphic_subgroups`: a type has a record with `is_maximal` true at an index exactly when its relations list it as its own klassengleiche subgroup of that index.\nThe two tables count with different equivalences (conjugation by G here, conjugation by the Euclidean normalizer there), so the number of such `isomorphic_subgroups` records of an index is at most `n_subgroup_conjugacy_classes`.\nMaximal subgroups of the enantiomorphic type (P4\u2081 \u2283 P4\u2083) are listed here as a different subgroup type.",
     "items": {
         "x-optimade-type": "dictionary",
         "x-optimade-unit": "inapplicable",
@@ -88,7 +93,8 @@ Use a corresponding `baernighausen` transform and its splitting maps when coordi
                     "required": [
                         "subgroup_it_number",
                         "index",
-                        "subgroup_type"
+                        "subgroup_type",
+                        "n_subgroup_conjugacy_classes"
                     ],
                     "properties": {
                         "subgroup_it_number": {
@@ -123,6 +129,14 @@ Use a corresponding `baernighausen` transform and its splitting maps when coordi
                                 "null"
                             ],
                             "description": "Further classification for klassengleiche subgroup relations, when applicable."
+                        },
+                        "n_subgroup_conjugacy_classes": {
+                            "x-optimade-type": "integer",
+                            "x-optimade-unit": "inapplicable",
+                            "type": [
+                                "integer"
+                            ],
+                            "description": "Number of conjugacy classes, under the supergroup G, of the maximal subgroups of G with this subgroup type, index and kind.\n\n**Requirements/Conventions**:\n\n- Two subgroups are in the same class exactly when one is the image of the other under an operation of G, lattice translations included; subgroups related only by an element of the affine normalizer of G that is not in G are counted as different classes.\n- The value is at least 1 and equals the number of `baernighausen` transforms of G for this subgroup type, index, `subgroup_type` and `k_subtype`, which carry the `conjugacy_class` values 1 to this number.\n\nExample: Pnma (No. 62) has two classes of index-2 translationengleiche subgroups of type P2\u2081/c (No. 14)."
                         }
                     }
                 }
@@ -132,18 +146,26 @@ Use a corresponding `baernighausen` transform and its splitting maps when coordi
     "examples": [
         [
             {
-                "supergroup_it_number": 5,
+                "supergroup_it_number": 62,
                 "relations": [
                     {
-                        "subgroup_it_number": 1,
+                        "subgroup_it_number": 11,
                         "index": 2,
-                        "subgroup_type": "t"
+                        "subgroup_type": "t",
+                        "n_subgroup_conjugacy_classes": 1
                     },
                     {
-                        "subgroup_it_number": 3,
+                        "subgroup_it_number": 14,
                         "index": 2,
+                        "subgroup_type": "t",
+                        "n_subgroup_conjugacy_classes": 2
+                    },
+                    {
+                        "subgroup_it_number": 62,
+                        "index": 3,
                         "subgroup_type": "k",
-                        "k_subtype": "loss_of_centering_translation"
+                        "k_subtype": "enlarged_unit_cell",
+                        "n_subgroup_conjugacy_classes": 3
                     }
                 ]
             }

@@ -151,7 +151,7 @@ This entrytype defines the following properties:
     
         - **vertex\_rules**: REQUIRED; List of dictionaries.
           Terminal rule table for zero-dimensional vertex-boundary ownership.
-          Vertex rules cannot descend to another rule level.
+          Vertex rules cannot descend to another rule level; their terms carry no `rule_id`.
     
     Plane coefficients are covector components in the fractional basis; `normal` is not generally a Cartesian unit normal.
     All signs and equality tests refer to `normal dot (x,y,z) + const`, with exact rational coefficients.
@@ -532,6 +532,21 @@ This entrytype defines the following properties:
     - The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.
 
 
+* **[Inferred symbol row (inferred)](../properties/spacegroups/inferred.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred.md)  
+  Whether the Hermann-Mauguin symbols of a space-group symbol row were synthesized rather than transcribed from the International Tables symbol table.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    - The value is true when International Tables Volume A table 1.5.4.4 has no row of its own for this exact setting, so that the symbols of the row were synthesized from a sibling setting of the same space-group type, and false when they are transcribed from the setting's own row.
+    - The synthesized rows are origin choice 1 of the space-group types whose standard setting is origin choice 2, the rhombohedral-axes settings, and settings that the table collapses into one row (three origin-choice-2 settings of No. 68); in the published table they are 40 of the 527 rows.
+    - It is present on every row of `spacegroup_symbols`.
+    
+    Examples: true for `R 3:r` (setting `146:R`) and `C c c a:1` (setting `68:1`); false for `P 1`.
+
+
 * **[is centric (is_centric)](../properties/spacegroups/is_centric.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/is_centric`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/is_centric.md)  
   Whether the space group contains an inversion operation `(W,w)` with `W = -I`.
 The inversion center need not be the coordinate origin; one such center is at `w/2` in fractional coordinates.
@@ -702,6 +717,32 @@ For the pipeline's selected IT-standard setting, use `index_it_number_to_std_spa
     See also `setting_it_nc` and `it_coordinate_system_code` for the corresponding International Tables identifiers.
 
 
+* **[Wyckoff letters under alias setting labels (setting_alias_wyckoff_letters)](../properties/spacegroups/setting_alias_wyckoff_letters.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters.md)  
+  Wyckoff letters of the positions of a Hall setting under each of its alias International Tables setting labels.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    Three Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (`68:1`/`68:1ba-c`, `68:1cab`/`68:1-cba`, `68:1bca`/`68:1a-cb`).
+    The symmetry operations are the same, but the conventional transforms to the standard setting differ between the two labels (see `/defs/v0.1/properties/transformations/aliases`), and since Wyckoff letters are transported through the published setting transform, so do the letters of some positions.
+    The record's own `wyckoff` letters are those of its primary label (`setting_it_nc`, `hm_entry`); this list gives, for each alias label, the letter every position carries under that label.
+    
+    **Requirements/Conventions**:
+    
+    - It is present only on the records of Hall settings with alias setting labels (the three settings above), and MUST be omitted, not empty, otherwise.
+    - There is one item per alias label, in the order of `setting_it_nc_aliases` and `hm_entry_aliases`.
+    - Each item MUST contain:
+    
+        - **setting\_it\_nc** and **hm\_entry**: the alias label.
+        - **transform\_convention**: the rule that fixed the setting transform of the alias label.
+        - **letters**: one pair for every Wyckoff position of the record, with `letter`, the position's letter in this record (primary label), and `alias_letter`, its letter under the alias label.
+          The pairs are in the order of the `wyckoff` list (reverse alphabetical by `letter`, `α` first), every letter of the record occurs exactly once as `letter`, and the `alias_letter` values are a permutation of the same letters.
+    
+    Example: in `C c c a:1` (Hall `C 2 2 -1ac`) the positions `e` and `f`, and `c` and `d`, exchange their letters under the alias label `C c c b:1`; the other positions keep theirs.
+
+
 * **[International Tables setting code n:c (setting_it_nc)](../properties/spacegroups/setting_it_nc.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc.md)  
   International Tables setting identifier in `n:c` notation.
 
@@ -758,6 +799,7 @@ For the pipeline's selected IT-standard setting, use `index_it_number_to_std_spa
     - It MUST be a list of dictionaries.
     - Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.
     - The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.
+    - Each dictionary SHOULD contain `inferred`, which is true when the symbols of the row were synthesized from a sibling setting rather than transcribed from a row of the International Tables symbol table.
 
 
 * **[Spglib Hall symbol (spglib_hall)](../properties/spacegroups/spglib_hall.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/spglib_hall`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/spglib_hall.md)  
@@ -841,17 +883,21 @@ For the pipeline's selected IT-standard setting, use `index_it_number_to_std_spa
 
 
 * **[Symmetry operation generators (symops_generators)](../properties/spacegroups/symops_generators.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators.md)  
-  Generator subset of the finite symmetry-operation list for a space-group setting.
+  Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.
 Composition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.
 Integer cell translations are implicit generators of the infinite space group.
-The generator selects operations greedily; the list is not promised to have the smallest possible cardinality.
-Identity is omitted, so the P1 list is empty.
 
     **Requirements/Conventions:**  
 
     - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
     - **Query:** Support for queries on this property is OPTIONAL.
     - **Response:** MAY be included by default in the response.
+    - The list is a subset of `symops` that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of `symops` does; no listed generator can therefore be removed.
+    - Among the generating sets of that size, the one that comes first in the order of `symops` is listed, in that order.
+    - The identity is never a generator, so the P1 list is empty.
+    - The set is chosen from the full list `symops` and is not related to `symops_mod_centering`; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.
+    - The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.
+    
     Each list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op
 
 
@@ -903,10 +949,13 @@ Identity is omitted, so the P1 list is empty.
     - **Response:** MAY be included by default in the response.
     Each inner list groups Wyckoff positions that can be interchanged by the relevant normalizer action.
     
-    The generator forms these classes using the finite group obtained by expanding cctbx's additional Euclidean-normalizer generators in the recorded Hall setting.
+    The generator forms these classes using the Euclidean normalizer for a generic metric of the lattice type in the recorded Hall setting: the group generated by the space group, cctbx's additional Euclidean-normalizer generators and the discrete normalizer translations (the permissible origin shifts), i.e. the operations listed in `euclidean_normalizer`.
     Every Wyckoff letter occurs in exactly one inner list, including singleton lists.
+    Letters within a set are sorted alphabetically (with `α` last), and the sets are listed in the order of the Wyckoff positions, the set containing the general position first.
     A normalizer-induced permutation preserves multiplicity and the conjugacy type of site symmetry, although the oriented site-symmetry symbols can change.
-    This grouping describes the generated Euclidean-normalizer action; it is not a claim to enumerate equivalence under the full affine normalizer or its continuous freedoms.
+    This grouping describes the generic-metric Euclidean-normalizer action; positions related only by a specialised metric or by the affine normalizer are not merged, and it is not a claim to enumerate equivalence under the full affine normalizer.
+    
+    Example: in P-1 (No. 2) the normalizer translations relate the eight inversion centres `a` to `h`, so the sets are `[i]` and `[a, b, c, d, e, f, g, h]`.
 
 
 * **[Asymmetric unit markups (asu_markup)](../properties/spacegroups/asu_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/asu_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/asu_markup.md)  
@@ -1202,7 +1251,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "object",
                 "null"
             ],
-            "description": "Direct-space asymmetric unit for the space-group setting, represented as a bounded non-recursive set of half-space cuts and boundary ownership rules.\n\nThe representation is equivalent to the recursive cctbx direct-space ASU cut expression documented by Grosse-Kunstleve et al., Acta Cryst. A67, 269 (2011), but stores the volume, face, edge, and vertex rules in separate fixed-depth tables.\nThe recursive node shape of that source representation is described by `/defs/v0.1/properties/spacegroups/asu_cut`.\nA point is inside the ASU volume only if all `volume_cuts` pass.\nEach volume cut tests an oriented plane from `planes`: a positive plane value includes the point, a negative value excludes it, and an exactly zero value uses `when_zero`.\nBoundary rules are disjunctive normal form rule tables: the outer `dnf` list is OR, each inner list is AND, and each term tests one oriented plane and uses its own `on_zero` action.\nFace rules may descend to edge rules on equality, edge rules may descend to vertex rules on equality, and vertex rules terminate with include or exclude actions.\n\nThe original cctbx-style recursive data structure can be recovered from this bounded representation with the following routine:\n\n```python\ndef bounded_asu_to_cctbx_recursive_data(bounded):\n    planes = {plane[\"id\"]: plane for plane in bounded[\"planes\"]}\n    rules = {level: {rule[\"id\"]: rule for rule in bounded[f\"{level}_rules\"]}\n             for level in (\"face\", \"edge\", \"vertex\")}\n\n    def expr_from_terms(terms, op):\n        out = terms[0] if terms else None\n        for term in terms[1:]:\n            out = {\"kind\": \"expr\", \"op\": op, \"lhs\": out, \"rhs\": term}\n        return out\n\n    def expr_from_rule(level, rule_id):\n        clauses = []\n        for clause in rules[level][rule_id][\"dnf\"]:\n            terms = [cut_from_action(t[\"plane_id\"], t[\"on_zero\"], level)\n                     for t in clause]\n            clauses.append(expr_from_terms(terms, \"&\"))\n        return expr_from_terms(clauses, \"|\")\n\n    def cut_from_action(plane_id, action, level):\n        plane = planes[plane_id]\n        if action[\"action\"] in (\"include\", \"exclude\"):\n            condition = None\n            inclusive = action[\"action\"] == \"include\"\n        else:\n            next_level = {\"volume\": \"face\", \"face\": \"edge\", \"edge\": \"vertex\"}[level]\n            condition = expr_from_rule(next_level, action[\"rule_id\"])\n            inclusive = True\n        return {\n            \"kind\": \"cut\",\n            \"normal\": plane[\"normal\"],\n            \"const\": plane[\"const\"],\n            \"inclusive\": inclusive,\n            \"condition\": condition,\n        }\n\n    return {\n        \"cuts\": [cut_from_action(cut[\"plane_id\"], cut[\"when_zero\"], \"volume\")\n                 for cut in bounded[\"volume_cuts\"]],\n        \"shape_only_cuts\": [\n            {\n                \"kind\": \"cut\",\n                \"normal\": planes[cut[\"plane_id\"]][\"normal\"],\n                \"const\": planes[cut[\"plane_id\"]][\"const\"],\n                \"inclusive\": True,\n                \"condition\": None,\n            }\n            for cut in bounded[\"volume_cuts\"]\n        ],\n    }\n```\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **planes**: REQUIRED; List of dictionaries.\n      Registry of all oriented affine planes used by volume cuts and boundary rules.\n      The plane value is `normal[0]*x + normal[1]*y + normal[2]*z + const` in fractional coordinates.\n      The positive side of the plane is the inside half-space for the corresponding cut term.\n\n    - **volume\\_cuts**: REQUIRED; List of dictionaries.\n      Top-level volume cuts combined as one conjunction.\n      Each volume cut references one plane and gives explicit actions for positive, negative, and zero plane values.\n\n    - **face\\_rules**: REQUIRED; List of dictionaries.\n      Rule table for two-dimensional face-boundary ownership.\n      Face rules are evaluated only when a volume cut plane value is exactly zero.\n\n    - **edge\\_rules**: REQUIRED; List of dictionaries.\n      Rule table for one-dimensional edge-boundary ownership.\n      Edge rules are evaluated only after a volume cut and a face-level term both evaluate exactly to zero.\n\n    - **vertex\\_rules**: REQUIRED; List of dictionaries.\n      Terminal rule table for zero-dimensional vertex-boundary ownership.\n      Vertex rules cannot descend to another rule level.\n\nPlane coefficients are covector components in the fractional basis; `normal` is not generally a Cartesian unit normal.\nAll signs and equality tests refer to `normal dot (x,y,z) + const`, with exact rational coefficients.\nA zero-boundary action is consulted only on the plane: a false boundary condition never includes a point on the negative side.\nPlane and rule identifiers are local to this ASU record; every reference MUST resolve in the appropriate registry and every registry identifier MUST be unique within its table.\nThe `include` and `exclude` actions return true and false for the current cut or term; all top-level cuts must still pass.\nThe shape-only representation closes all top-level boundaries and omits their ownership refinements, so it is unsuitable for assigning boundary points uniquely.\nThe example below is the full half-open unit-cube ASU of P1.",
+            "description": "Direct-space asymmetric unit for the space-group setting, represented as a bounded non-recursive set of half-space cuts and boundary ownership rules.\n\nThe representation is equivalent to the recursive cctbx direct-space ASU cut expression documented by Grosse-Kunstleve et al., Acta Cryst. A67, 269 (2011), but stores the volume, face, edge, and vertex rules in separate fixed-depth tables.\nThe recursive node shape of that source representation is described by `/defs/v0.1/properties/spacegroups/asu_cut`.\nA point is inside the ASU volume only if all `volume_cuts` pass.\nEach volume cut tests an oriented plane from `planes`: a positive plane value includes the point, a negative value excludes it, and an exactly zero value uses `when_zero`.\nBoundary rules are disjunctive normal form rule tables: the outer `dnf` list is OR, each inner list is AND, and each term tests one oriented plane and uses its own `on_zero` action.\nFace rules may descend to edge rules on equality, edge rules may descend to vertex rules on equality, and vertex rules terminate with include or exclude actions.\n\nThe original cctbx-style recursive data structure can be recovered from this bounded representation with the following routine:\n\n```python\ndef bounded_asu_to_cctbx_recursive_data(bounded):\n    planes = {plane[\"id\"]: plane for plane in bounded[\"planes\"]}\n    rules = {level: {rule[\"id\"]: rule for rule in bounded[f\"{level}_rules\"]}\n             for level in (\"face\", \"edge\", \"vertex\")}\n\n    def expr_from_terms(terms, op):\n        out = terms[0] if terms else None\n        for term in terms[1:]:\n            out = {\"kind\": \"expr\", \"op\": op, \"lhs\": out, \"rhs\": term}\n        return out\n\n    def expr_from_rule(level, rule_id):\n        clauses = []\n        for clause in rules[level][rule_id][\"dnf\"]:\n            terms = [cut_from_action(t[\"plane_id\"], t[\"on_zero\"], level)\n                     for t in clause]\n            clauses.append(expr_from_terms(terms, \"&\"))\n        return expr_from_terms(clauses, \"|\")\n\n    def cut_from_action(plane_id, action, level):\n        plane = planes[plane_id]\n        if action[\"action\"] in (\"include\", \"exclude\"):\n            condition = None\n            inclusive = action[\"action\"] == \"include\"\n        else:\n            next_level = {\"volume\": \"face\", \"face\": \"edge\", \"edge\": \"vertex\"}[level]\n            condition = expr_from_rule(next_level, action[\"rule_id\"])\n            inclusive = True\n        return {\n            \"kind\": \"cut\",\n            \"normal\": plane[\"normal\"],\n            \"const\": plane[\"const\"],\n            \"inclusive\": inclusive,\n            \"condition\": condition,\n        }\n\n    return {\n        \"cuts\": [cut_from_action(cut[\"plane_id\"], cut[\"when_zero\"], \"volume\")\n                 for cut in bounded[\"volume_cuts\"]],\n        \"shape_only_cuts\": [\n            {\n                \"kind\": \"cut\",\n                \"normal\": planes[cut[\"plane_id\"]][\"normal\"],\n                \"const\": planes[cut[\"plane_id\"]][\"const\"],\n                \"inclusive\": True,\n                \"condition\": None,\n            }\n            for cut in bounded[\"volume_cuts\"]\n        ],\n    }\n```\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **planes**: REQUIRED; List of dictionaries.\n      Registry of all oriented affine planes used by volume cuts and boundary rules.\n      The plane value is `normal[0]*x + normal[1]*y + normal[2]*z + const` in fractional coordinates.\n      The positive side of the plane is the inside half-space for the corresponding cut term.\n\n    - **volume\\_cuts**: REQUIRED; List of dictionaries.\n      Top-level volume cuts combined as one conjunction.\n      Each volume cut references one plane and gives explicit actions for positive, negative, and zero plane values.\n\n    - **face\\_rules**: REQUIRED; List of dictionaries.\n      Rule table for two-dimensional face-boundary ownership.\n      Face rules are evaluated only when a volume cut plane value is exactly zero.\n\n    - **edge\\_rules**: REQUIRED; List of dictionaries.\n      Rule table for one-dimensional edge-boundary ownership.\n      Edge rules are evaluated only after a volume cut and a face-level term both evaluate exactly to zero.\n\n    - **vertex\\_rules**: REQUIRED; List of dictionaries.\n      Terminal rule table for zero-dimensional vertex-boundary ownership.\n      Vertex rules cannot descend to another rule level; their terms carry no `rule_id`.\n\nPlane coefficients are covector components in the fractional basis; `normal` is not generally a Cartesian unit normal.\nAll signs and equality tests refer to `normal dot (x,y,z) + const`, with exact rational coefficients.\nA zero-boundary action is consulted only on the plane: a false boundary condition never includes a point on the negative side.\nPlane and rule identifiers are local to this ASU record; every reference MUST resolve in the appropriate registry and every registry identifier MUST be unique within its table.\nThe `include` and `exclude` actions return true and false for the current cut or term; all top-level cuts must still pass.\nThe shape-only representation closes all top-level boundaries and omits their ownership refinements, so it is unsuitable for assigning boundary points uniquely.\nThe example below is the full half-open unit-cube ASU of P1.",
             "properties": {
                 "planes": {
                     "x-optimade-type": "list",
@@ -1691,6 +1740,15 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                                                             "exclude"
                                                         ],
                                                         "description": "Terminal boundary action for this equality case."
+                                                    },
+                                                    "rule_id": {
+                                                        "x-optimade-type": "string",
+                                                        "x-optimade-unit": "inapplicable",
+                                                        "type": [
+                                                            "string",
+                                                            "null"
+                                                        ],
+                                                        "description": "Not used at the vertex level; the generator never emits it here.\nIn the boundary-action records of the other levels, `rule_id` identifies the rule of the next level (face, edge, vertex) that is evaluated when `action` is the corresponding `evaluate_*_rule`.\nVertex actions are terminal (`include` or `exclude`) and there is no rule level below the vertex rules, so this field MUST be absent or null in a vertex-level term; the generator rejects a cctbx asymmetric-unit condition nested deeper than the vertex level instead of emitting one.\nThe key is defined only because all levels share one record shape for the boundary action."
                                                     }
                                                 }
                                             }
@@ -2933,6 +2991,34 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "P -1"
             ]
         },
+        "inferred": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Inferred symbol row",
+            "x-optimade-type": "boolean",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "inferred",
+                "label": "inferred_spacegroups"
+            },
+            "type": [
+                "boolean",
+                "null"
+            ],
+            "description": "Whether the Hermann-Mauguin symbols of a space-group symbol row were synthesized rather than transcribed from the International Tables symbol table.\n\n**Requirements/Conventions**:\n\n- The value is true when International Tables Volume A table 1.5.4.4 has no row of its own for this exact setting, so that the symbols of the row were synthesized from a sibling setting of the same space-group type, and false when they are transcribed from the setting's own row.\n- The synthesized rows are origin choice 1 of the space-group types whose standard setting is origin choice 2, the rhombohedral-axes settings, and settings that the table collapses into one row (three origin-choice-2 settings of No. 68); in the published table they are 40 of the 527 rows.\n- It is present on every row of `spacegroup_symbols`.\n\nExamples: true for `R 3:r` (setting `146:R`) and `C c c a:1` (setting `68:1`); false for `P 1`.",
+            "x-optimade-unit": "inapplicable",
+            "examples": [
+                true,
+                false
+            ]
+        },
         "is_centric": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/is_centric",
             "x-optimade-requirements": {
@@ -3623,6 +3709,206 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "(c,a,b)"
             ]
         },
+        "setting_alias_wyckoff_letters": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Wyckoff letters under alias setting labels",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "setting_alias_wyckoff_letters",
+                "label": "setting_alias_wyckoff_letters_spacegroups"
+            },
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "Wyckoff letters of the positions of a Hall setting under each of its alias International Tables setting labels.\n\nThree Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (`68:1`/`68:1ba-c`, `68:1cab`/`68:1-cba`, `68:1bca`/`68:1a-cb`).\nThe symmetry operations are the same, but the conventional transforms to the standard setting differ between the two labels (see `/defs/v0.1/properties/transformations/aliases`), and since Wyckoff letters are transported through the published setting transform, so do the letters of some positions.\nThe record's own `wyckoff` letters are those of its primary label (`setting_it_nc`, `hm_entry`); this list gives, for each alias label, the letter every position carries under that label.\n\n**Requirements/Conventions**:\n\n- It is present only on the records of Hall settings with alias setting labels (the three settings above), and MUST be omitted, not empty, otherwise.\n- There is one item per alias label, in the order of `setting_it_nc_aliases` and `hm_entry_aliases`.\n- Each item MUST contain:\n\n    - **setting\\_it\\_nc** and **hm\\_entry**: the alias label.\n    - **transform\\_convention**: the rule that fixed the setting transform of the alias label.\n    - **letters**: one pair for every Wyckoff position of the record, with `letter`, the position's letter in this record (primary label), and `alias_letter`, its letter under the alias label.\n      The pairs are in the order of the `wyckoff` list (reverse alphabetical by `letter`, `\u03b1` first), every letter of the record occurs exactly once as `letter`, and the `alias_letter` values are a permutation of the same letters.\n\nExample: in `C c c a:1` (Hall `C 2 2 -1ac`) the positions `e` and `f`, and `c` and `d`, exchange their letters under the alias label `C c c b:1`; the other positions keep theirs.",
+            "items": {
+                "x-optimade-type": "dictionary",
+                "x-optimade-unit": "inapplicable",
+                "type": [
+                    "object"
+                ],
+                "description": "Wyckoff letters under one alias setting label.",
+                "required": [
+                    "setting_it_nc",
+                    "hm_entry",
+                    "transform_convention",
+                    "letters"
+                ],
+                "properties": {
+                    "setting_it_nc": {
+                        "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc",
+                        "title": "International Tables setting code n:c",
+                        "x-optimade-type": "string",
+                        "x-optimade-definition": {
+                            "kind": "property",
+                            "version": "0.1.0",
+                            "format": "1.3",
+                            "name": "setting_it_nc",
+                            "label": "setting_it_nc_spacegroups"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "International Tables setting identifier in `n:c` notation.\n\nThe part before the colon is the International Tables space-group number.\nThe part after the colon is the coordinate-system or origin-choice qualifier used to distinguish settings that share the same IT number.\n\n**Requirements/Conventions**:\n\n- Triclinic, hexagonal, and many unique settings use only the IT number, for example `1`.\n- Monoclinic settings use qualifiers such as `b1`, `-b1`, `c2`, or `a3`.\n- Orthorhombic settings use qualifiers such as `abc`, `cab`, `1abc`, or `2bca` when needed.\n- Tetragonal and cubic origin choices use qualifiers such as `1` and `2`; trigonal axis choices use qualifiers such as `H` and `R`.",
+                        "x-optimade-unit": "inapplicable",
+                        "examples": [
+                            "1",
+                            "2"
+                        ]
+                    },
+                    "hm_entry": {
+                        "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_entry",
+                        "title": "Hermann-Mauguin entry",
+                        "x-optimade-type": "string",
+                        "x-optimade-definition": {
+                            "kind": "property",
+                            "version": "0.1.0",
+                            "format": "1.3",
+                            "name": "hm_entry",
+                            "label": "hm_entry_spacegroups"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The Hermann-Mauguin entry label for a conventional space-group setting from table A1.4.2.7 of the [International Tables for Crystallography (2006). Volume B, Reciprocal space. ISBN: 978-0-7923-6592-1, doi:10.1107/97809553602060000102](https://doi.org/10.1107/97809553602060000102).\n\nThe symbol is a full Hermann-Mauguin-style setting label, except that:\n\n* The older glide-plane letters are used, rather than the newer `e` notation introduced in the Fourth Edition of the International Tables for Crystallography (1995) for the space groups Aem2 (39), Aea2 (41), Cmce (64), Cmme (67) and Ccce (68).\n* When necessary to disambiguate the 530 conventional settings, an origin-choice suffix (`:1`, `:2`) is used.\n\n**Requirements/Conventions**:\n\n- The value MUST be written as a plain string with spaces between Hermann-Mauguin symbol parts.\n- The disambiguation suffix MUST be a colon `:`  and an integer appended to the string without whitespace, for example `:1` or `:2`.\n\nThis lookup key preserves capitalization and spaces: unlike `hall_entry`, it is not lowercased or underscore-normalized.\nH-M entries and their aliases are resolved through the dataset's H-M-entry index; more than one conventional label can identify the same generated Hall record.\nThis label selects a setting convention; use the embedded affine operations to perform coordinate transformations.",
+                        "x-optimade-unit": "inapplicable",
+                        "examples": [
+                            "P 1",
+                            "C c c a:1",
+                            "C c c b:2"
+                        ]
+                    },
+                    "transform_convention": {
+                        "$id": "https://schemas.httk.org/defs/v0.1/properties/transformations/transform_convention",
+                        "title": "Setting transform convention",
+                        "x-optimade-type": "string",
+                        "x-optimade-definition": {
+                            "kind": "property",
+                            "version": "0.1.0",
+                            "format": "1.3",
+                            "name": "transform_convention",
+                            "label": "transform_convention_transformations"
+                        },
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "The rule that fixed a published setting transform among the valid ones.\n\nThe change of basis from the IT-standard setting of a space-group type to another setting is defined only up to an element of the normalizer of the standard group, and normalizer elements can permute Wyckoff letters within a Wyckoff set.\nThe published transforms make one documented choice per setting, and the published Wyckoff letters of every setting are derived from the same choice, so a position keeps its letter when it is mapped between settings with the published transforms.\nThis field names the rule that made the choice for the transform it accompanies, whose `affine_transformation` holds `matrix` P and `vector` p with `x_setting = P*x_standard + p`.\n\n**Requirements/Conventions**:\n\n- The value MUST be one of:\n\n    - `identity`: the setting is the IT-standard (reference) setting itself; the transform is the identity.\n    - `ita_axis_permutation`: an orthorhombic setting (space groups 16 to 74) named by an axis permutation (`ba-c`, `cab`, `-cba`, `bca`, `a-cb`); the transform is the pure signed axis permutation named by the setting code, with no origin shift.\n    - `ita_origin_shift`: origin choice 1 of one of the 24 space-group types with two origin choices, whose reference setting is origin choice 2; the transform is the pure translation that moves the origin to the inversion centre.\n      Of the translations that do so, the one for which the transported Wyckoff letters agree with the International Tables tabulation of the origin-choice-1 setting is used.\n    - `ita_origin_shift_and_axis_permutation`: an orthorhombic origin-choice-1 setting in a permuted axis setting; the origin shift above followed by the axis permutation.\n    - `cctbx`: every remaining setting (monoclinic cell choices and unique axes, rhombohedral axes); the change-of-basis operator computed by cctbx.\n      The International Tables tabulate Wyckoff letters for monoclinic settings only for unique axis b and unique axis c, cell choice 1, where this choice agrees with them; for the other monoclinic settings no tabulation exists, and other software can make another choice.\n\n- The field accompanies the transform of a setting (`hall_to_it_std_transform`, the records of `spacegroup_setting_transforms`) and the transform of an alias setting label (`aliases`, `setting_alias_wyckoff_letters`).",
+                        "x-optimade-unit": "inapplicable",
+                        "enum": [
+                            "identity",
+                            "ita_axis_permutation",
+                            "ita_origin_shift",
+                            "ita_origin_shift_and_axis_permutation",
+                            "cctbx",
+                            null
+                        ],
+                        "examples": [
+                            "identity",
+                            "ita_origin_shift"
+                        ]
+                    },
+                    "letters": {
+                        "x-optimade-type": "list",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "array"
+                        ],
+                        "description": "Pairs mapping each Wyckoff letter of the record to its letter under the alias label, in the order of the `wyckoff` list.",
+                        "items": {
+                            "x-optimade-type": "dictionary",
+                            "x-optimade-unit": "inapplicable",
+                            "type": [
+                                "object"
+                            ],
+                            "description": "The letter of one Wyckoff position in this record and under the alias label.",
+                            "required": [
+                                "letter",
+                                "alias_letter"
+                            ],
+                            "properties": {
+                                "letter": {
+                                    "x-optimade-type": "string",
+                                    "x-optimade-unit": "inapplicable",
+                                    "type": [
+                                        "string"
+                                    ],
+                                    "description": "Wyckoff letter of the position in this record, i.e. under the primary setting label."
+                                },
+                                "alias_letter": {
+                                    "x-optimade-type": "string",
+                                    "x-optimade-unit": "inapplicable",
+                                    "type": [
+                                        "string"
+                                    ],
+                                    "description": "Wyckoff letter of the same position under the alias setting label of the containing item."
+                                }
+                            }
+                        }
+                    }
+                }
+            },
+            "examples": [
+                [
+                    {
+                        "setting_it_nc": "68:1ba-c",
+                        "hm_entry": "C c c b:1",
+                        "transform_convention": "ita_origin_shift_and_axis_permutation",
+                        "letters": [
+                            {
+                                "letter": "i",
+                                "alias_letter": "i"
+                            },
+                            {
+                                "letter": "h",
+                                "alias_letter": "h"
+                            },
+                            {
+                                "letter": "g",
+                                "alias_letter": "g"
+                            },
+                            {
+                                "letter": "f",
+                                "alias_letter": "e"
+                            },
+                            {
+                                "letter": "e",
+                                "alias_letter": "f"
+                            },
+                            {
+                                "letter": "d",
+                                "alias_letter": "c"
+                            },
+                            {
+                                "letter": "c",
+                                "alias_letter": "d"
+                            },
+                            {
+                                "letter": "b",
+                                "alias_letter": "b"
+                            },
+                            {
+                                "letter": "a",
+                                "alias_letter": "a"
+                            }
+                        ]
+                    }
+                ]
+            ]
+        },
         "setting_it_nc": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc",
             "x-optimade-requirements": {
@@ -3742,7 +4028,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "array",
                 "null"
             ],
-            "description": "Ordered table of conventional space-group symbol rows.\n\nEach row describes one Hall setting where the International Tables symbol data is available, including the IT coordinate-system code, Hall symbol, IT number, and Hermann-Mauguin symbols.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.\n- The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.",
+            "description": "Ordered table of conventional space-group symbol rows.\n\nEach row describes one Hall setting where the International Tables symbol data is available, including the IT coordinate-system code, Hall symbol, IT number, and Hermann-Mauguin symbols.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.\n- The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.\n- Each dictionary SHOULD contain `inferred`, which is true when the symbols of the row were synthesized from a sibling setting rather than transcribed from a row of the International Tables symbol table.",
             "items": {
                 "x-optimade-type": "dictionary",
                 "x-optimade-unit": "inapplicable",
@@ -3986,6 +4272,28 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                             "A b m 2",
                             "C 2 m b"
                         ]
+                    },
+                    "inferred": {
+                        "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred",
+                        "title": "Inferred symbol row",
+                        "x-optimade-type": "boolean",
+                        "x-optimade-definition": {
+                            "kind": "property",
+                            "version": "0.1.0",
+                            "format": "1.3",
+                            "name": "inferred",
+                            "label": "inferred_spacegroups"
+                        },
+                        "type": [
+                            "boolean",
+                            "null"
+                        ],
+                        "description": "Whether the Hermann-Mauguin symbols of a space-group symbol row were synthesized rather than transcribed from the International Tables symbol table.\n\n**Requirements/Conventions**:\n\n- The value is true when International Tables Volume A table 1.5.4.4 has no row of its own for this exact setting, so that the symbols of the row were synthesized from a sibling setting of the same space-group type, and false when they are transcribed from the setting's own row.\n- The synthesized rows are origin choice 1 of the space-group types whose standard setting is origin choice 2, the rhombohedral-axes settings, and settings that the table collapses into one row (three origin-choice-2 settings of No. 68); in the published table they are 40 of the 527 rows.\n- It is present on every row of `spacegroup_symbols`.\n\nExamples: true for `R 3:r` (setting `146:R`) and `C c c a:1` (setting `68:1`); false for `P 1`.",
+                        "x-optimade-unit": "inapplicable",
+                        "examples": [
+                            true,
+                            false
+                        ]
                     }
                 }
             },
@@ -3997,7 +4305,8 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                         "it_number": 1,
                         "hm_short": "P 1",
                         "hm_full": "P 1",
-                        "hm_extended": "P 1"
+                        "hm_extended": "P 1",
+                        "inferred": false
                     }
                 ]
             ]
@@ -5193,7 +5502,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "array",
                 "null"
             ],
-            "description": "Generator subset of the finite symmetry-operation list for a space-group setting.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\nThe generator selects operations greedily; the list is not promised to have the smallest possible cardinality.\nIdentity is omitted, so the P1 list is empty.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
+            "description": "Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\n\n**Requirements/Conventions**:\n\n- The list is a subset of `symops` that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of `symops` does; no listed generator can therefore be removed.\n- Among the generating sets of that size, the one that comes first in the order of `symops` is listed, in that order.\n- The identity is never a generator, so the P1 list is empty.\n- The set is chosen from the full list `symops` and is not related to `symops_mod_centering`; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.\n- The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
             "items": {
                 "$id": "https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
                 "title": "Operation",
@@ -6973,7 +7282,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "array",
                 "null"
             ],
-            "description": "Sets of Wyckoff letters related by normalizer operations.\n\nEach inner list groups Wyckoff positions that can be interchanged by the relevant normalizer action.\n\nThe generator forms these classes using the finite group obtained by expanding cctbx's additional Euclidean-normalizer generators in the recorded Hall setting.\nEvery Wyckoff letter occurs in exactly one inner list, including singleton lists.\nA normalizer-induced permutation preserves multiplicity and the conjugacy type of site symmetry, although the oriented site-symmetry symbols can change.\nThis grouping describes the generated Euclidean-normalizer action; it is not a claim to enumerate equivalence under the full affine normalizer or its continuous freedoms.",
+            "description": "Sets of Wyckoff letters related by normalizer operations.\n\nEach inner list groups Wyckoff positions that can be interchanged by the relevant normalizer action.\n\nThe generator forms these classes using the Euclidean normalizer for a generic metric of the lattice type in the recorded Hall setting: the group generated by the space group, cctbx's additional Euclidean-normalizer generators and the discrete normalizer translations (the permissible origin shifts), i.e. the operations listed in `euclidean_normalizer`.\nEvery Wyckoff letter occurs in exactly one inner list, including singleton lists.\nLetters within a set are sorted alphabetically (with `\u03b1` last), and the sets are listed in the order of the Wyckoff positions, the set containing the general position first.\nA normalizer-induced permutation preserves multiplicity and the conjugacy type of site symmetry, although the oriented site-symmetry symbols can change.\nThis grouping describes the generic-metric Euclidean-normalizer action; positions related only by a specialised metric or by the affine normalizer are not merged, and it is not a claim to enumerate equivalence under the full affine normalizer.\n\nExample: in P-1 (No. 2) the normalizer translations relate the eight inversion centres `a` to `h`, so the sets are `[i]` and `[a, b, c, d, e, f, g, h]`.",
             "x-optimade-unit": "inapplicable",
             "items": {
                 "x-optimade-type": "list",
@@ -6996,7 +7305,17 @@ The plain string value is stored in the corresponding unsuffixed property; this 
             "examples": [
                 [
                     [
-                        "a"
+                        "i"
+                    ],
+                    [
+                        "a",
+                        "b",
+                        "c",
+                        "d",
+                        "e",
+                        "f",
+                        "g",
+                        "h"
                     ]
                 ],
                 [
@@ -7008,6 +7327,22 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                     ],
                     [
                         "g"
+                    ],
+                    [
+                        "f"
+                    ],
+                    [
+                        "e"
+                    ],
+                    [
+                        "d"
+                    ],
+                    [
+                        "c"
+                    ],
+                    [
+                        "a",
+                        "b"
                     ]
                 ]
             ]

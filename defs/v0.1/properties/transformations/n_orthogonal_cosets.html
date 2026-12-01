@@ -97,7 +97,9 @@ overflow-wrap: break-word;
 <p><strong>Property name:</strong> Number of orthogonal cosets<br>
 <strong>Description:</strong> Number of orthogonal affine normalizer coset representatives stored for the setting.<br>
 <strong>Type:</strong> integer  </p>
-<p>This value MUST equal the length of the <code>orthogonal_affine_normalizer_cosets</code> list of the containing record.</p>
+<p>This value MUST equal the length of the <code>orthogonal_affine_normalizer_cosets</code> list of the containing record.
+It counts listed records, not cosets: a coset is listed once for each representative (metric witness) needed to list every metric family preserved by one of its elements, and its records share one <code>coset_id</code>.
+The number of cosets is <code>n_distinct_orthogonal_cosets</code>, which is at most this value.</p>
 <p>The trivial space-group coset is excluded; the count is for the bounded, metric-filtered list and is not the cardinality of the full affine-normalizer quotient.</p>
 <p><strong>Examples:</strong></p>
 <ul>
@@ -122,7 +124,7 @@ overflow-wrap: break-word;
 <span class="w">        </span><span class="s2">"integer"</span><span class="p">,</span>
 <span class="w">        </span><span class="s2">"null"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Number of orthogonal affine normalizer coset representatives stored for the setting.\n\nThis value MUST equal the length of the `orthogonal_affine_normalizer_cosets` list of the containing record.\n\nThe trivial space-group coset is excluded; the count is for the bounded, metric-filtered list and is not the cardinality of the full affine-normalizer quotient."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Number of orthogonal affine normalizer coset representatives stored for the setting.\n\nThis value MUST equal the length of the `orthogonal_affine_normalizer_cosets` list of the containing record.\nIt counts listed records, not cosets: a coset is listed once for each representative (metric witness) needed to list every metric family preserved by one of its elements, and its records share one `coset_id`.\nThe number of cosets is `n_distinct_orthogonal_cosets`, which is at most this value.\n\nThe trivial space-group coset is excluded; the count is for the bounded, metric-filtered list and is not the cardinality of the full affine-normalizer quotient."</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="mi">47</span><span class="p">,</span>

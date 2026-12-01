@@ -16,10 +16,11 @@ Each row describes one Hall setting where the International Tables symbol data i
 - It MUST be a list of dictionaries.
 - Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.
 - The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.
+- Each dictionary SHOULD contain `inferred`, which is true when the symbols of the row were synthesized from a sibling setting rather than transcribed from a row of the International Tables symbol table.
 
 **Examples:**
 
-- `[{"setting_it_nc": "1", "hall": "P 1", "it_number": 1, "hm_short": "P 1", "hm_full": "P 1", "hm_extended": "P 1"}]`
+- `[{"setting_it_nc": "1", "hall": "P 1", "it_number": 1, "hm_short": "P 1", "hm_full": "P 1", "hm_extended": "P 1", "inferred": false}]`
 
 **Formats:** [[JSON](spacegroup_symbols.json)] [[MD](spacegroup_symbols.md)]
 
@@ -43,7 +44,7 @@ Each row describes one Hall setting where the International Tables symbol data i
         "array",
         "null"
     ],
-    "description": "Ordered table of conventional space-group symbol rows.\n\nEach row describes one Hall setting where the International Tables symbol data is available, including the IT coordinate-system code, Hall symbol, IT number, and Hermann-Mauguin symbols.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.\n- The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.",
+    "description": "Ordered table of conventional space-group symbol rows.\n\nEach row describes one Hall setting where the International Tables symbol data is available, including the IT coordinate-system code, Hall symbol, IT number, and Hermann-Mauguin symbols.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary SHOULD contain the setting identifier `setting_it_nc`, the Hall symbol `hall`, the International Tables number `it_number`, and the setting-specific Hermann-Mauguin symbols `hm_short`, `hm_full`, and `hm_extended` when available.\n- The order SHOULD follow the conventional ITA/Hall setting order used by the generated `symmetry_basics` space-group table.\n- Each dictionary SHOULD contain `inferred`, which is true when the symbols of the row were synthesized from a sibling setting rather than transcribed from a row of the International Tables symbol table.",
     "items": {
         "x-optimade-type": "dictionary",
         "x-optimade-unit": "inapplicable",
@@ -287,6 +288,28 @@ Each row describes one Hall setting where the International Tables symbol data i
                     "A b m 2",
                     "C 2 m b"
                 ]
+            },
+            "inferred": {
+                "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred",
+                "title": "Inferred symbol row",
+                "x-optimade-type": "boolean",
+                "x-optimade-definition": {
+                    "kind": "property",
+                    "version": "0.1.0",
+                    "format": "1.3",
+                    "name": "inferred",
+                    "label": "inferred_spacegroups"
+                },
+                "type": [
+                    "boolean",
+                    "null"
+                ],
+                "description": "Whether the Hermann-Mauguin symbols of a space-group symbol row were synthesized rather than transcribed from the International Tables symbol table.\n\n**Requirements/Conventions**:\n\n- The value is true when International Tables Volume A table 1.5.4.4 has no row of its own for this exact setting, so that the symbols of the row were synthesized from a sibling setting of the same space-group type, and false when they are transcribed from the setting's own row.\n- The synthesized rows are origin choice 1 of the space-group types whose standard setting is origin choice 2, the rhombohedral-axes settings, and settings that the table collapses into one row (three origin-choice-2 settings of No. 68); in the published table they are 40 of the 527 rows.\n- It is present on every row of `spacegroup_symbols`.\n\nExamples: true for `R 3:r` (setting `146:R`) and `C c c a:1` (setting `68:1`); false for `P 1`.",
+                "x-optimade-unit": "inapplicable",
+                "examples": [
+                    true,
+                    false
+                ]
             }
         }
     },
@@ -298,7 +321,8 @@ Each row describes one Hall setting where the International Tables symbol data i
                 "it_number": 1,
                 "hm_short": "P 1",
                 "hm_full": "P 1",
-                "hm_extended": "P 1"
+                "hm_extended": "P 1",
+                "inferred": false
             }
         ]
     ]

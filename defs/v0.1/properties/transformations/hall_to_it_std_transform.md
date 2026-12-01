@@ -35,11 +35,16 @@ If `x_to_ref_hall` is a fractional coordinate column vector in the target IT-sta
       Transform index.
       For this table the value is `1` because the transform maps between settings of the same space group.
 
+    - **transform\_convention**: REQUIRED; String.
+      The rule that fixed this transform among the valid ones (`identity`, `ita_axis_permutation`, `ita_origin_shift`, `ita_origin_shift_and_axis_permutation` or `cctbx`), as defined by `/defs/v0.1/properties/transformations/transform_convention`.
+      Wyckoff letters are invariant under the published transform: the letters of the setting are those of the standard setting transported through it.
+
     - **affine\_transformation**: REQUIRED; Dictionary.
       Exact affine map for this setting transform.
       It MUST follow `/defs/v0.1/properties/symmetry/affine_transformation`.
       The transform convention is `x_from_hall = matrix * x_to_ref_hall + vector`, where `matrix` and `vector` are the fields inside `affine_transformation`.
 
+For a Hall setting with two setting labels (three origin-choice-1 settings of space group 68), the transform is that of the primary label; the transform of the other label is in the `aliases` of the record in `spacegroup_setting_transforms`.
 Despite the source-to-standard purpose of the record, the stored affine map sends target-standard coordinates to source coordinates.
 To convert a source coordinate to the standard setting, evaluate `matrix^-1 * (x_from_hall-vector)`.
 With cell basis vectors arranged as columns, `B_standard = B_source * matrix`.
@@ -48,7 +53,7 @@ Changing between centered and primitive descriptions can change the determinant 
 
 **Examples:**
 
-- `{"hall_entry": "p_1", "it_number": 1, "to_hall_entry": "p_1", "index": 1, "affine_transformation": {"matrix": [["1", "0", "0"], ["0", "1", "0"], ["0", "0", "1"]], "vector": ["0", "0", "0"]}}`
+- `{"hall_entry": "p_1", "it_number": 1, "to_hall_entry": "p_1", "index": 1, "transform_convention": "identity", "affine_transformation": {"matrix": [["1", "0", "0"], ["0", "1", "0"], ["0", "0", "1"]], "vector": ["0", "0", "0"]}}`
 
 **Formats:** [[JSON](hall_to_it_std_transform.json)] [[MD](hall_to_it_std_transform.md)]
 
@@ -72,7 +77,7 @@ Changing between centered and primitive descriptions can change the determinant 
         "object",
         "null"
     ],
-    "description": "Exact basis and origin transform from one stored Hall setting to the International Tables standard Hall setting of the same space-group type.\n\nThis transform is useful when data generated or detected in an arbitrary Hall setting needs to be compared with a conventional IT-standard reference setting.\nThe transform is represented by `matrix` and `vector`, following the same affine-transformation convention as the other generated transformation tables.\n\nIf `x_to_ref_hall` is a fractional coordinate column vector in the target IT-standard Hall setting, and `x_from_hall` is the corresponding fractional coordinate column vector in the source Hall setting keyed by the containing map, then the stored transform satisfies:\n`x_from_hall = matrix * x_to_ref_hall + vector`.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary describing one exact transform from the containing Hall setting to the IT-standard Hall setting of the same `it_number`.\n- The `index` value is always `1`, because this is a same-space-group setting transform rather than a proper subgroup transform.\n- Matrix and vector entries MUST be exact strings, using integer strings or fraction strings as appropriate.\n- It MUST be a dictionary with the following keys:\n\n    - **hall\\_entry**: REQUIRED; String.\n      Source Hall-entry key for the setting transformed by this object.\n\n    - **it\\_number**: REQUIRED; Integer.\n      International Tables space-group number shared by the source and target Hall settings.\n\n    - **to\\_hall\\_entry**: REQUIRED; String.\n      Target Hall-entry key for the IT-standard Hall setting of the same space-group type.\n\n    - **index**: REQUIRED; Integer.\n      Transform index.\n      For this table the value is `1` because the transform maps between settings of the same space group.\n\n    - **affine\\_transformation**: REQUIRED; Dictionary.\n      Exact affine map for this setting transform.\n      It MUST follow `/defs/v0.1/properties/symmetry/affine_transformation`.\n      The transform convention is `x_from_hall = matrix * x_to_ref_hall + vector`, where `matrix` and `vector` are the fields inside `affine_transformation`.\n\nDespite the source-to-standard purpose of the record, the stored affine map sends target-standard coordinates to source coordinates.\nTo convert a source coordinate to the standard setting, evaluate `matrix^-1 * (x_from_hall-vector)`.\nWith cell basis vectors arranged as columns, `B_standard = B_source * matrix`.\nThe transformed operation is `W_standard = matrix^-1*W_source*matrix` with translation `matrix^-1*(W_source*vector + w_source - vector)`.\nChanging between centered and primitive descriptions can change the determinant without changing the group index.",
+    "description": "Exact basis and origin transform from one stored Hall setting to the International Tables standard Hall setting of the same space-group type.\n\nThis transform is useful when data generated or detected in an arbitrary Hall setting needs to be compared with a conventional IT-standard reference setting.\nThe transform is represented by `matrix` and `vector`, following the same affine-transformation convention as the other generated transformation tables.\n\nIf `x_to_ref_hall` is a fractional coordinate column vector in the target IT-standard Hall setting, and `x_from_hall` is the corresponding fractional coordinate column vector in the source Hall setting keyed by the containing map, then the stored transform satisfies:\n`x_from_hall = matrix * x_to_ref_hall + vector`.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary describing one exact transform from the containing Hall setting to the IT-standard Hall setting of the same `it_number`.\n- The `index` value is always `1`, because this is a same-space-group setting transform rather than a proper subgroup transform.\n- Matrix and vector entries MUST be exact strings, using integer strings or fraction strings as appropriate.\n- It MUST be a dictionary with the following keys:\n\n    - **hall\\_entry**: REQUIRED; String.\n      Source Hall-entry key for the setting transformed by this object.\n\n    - **it\\_number**: REQUIRED; Integer.\n      International Tables space-group number shared by the source and target Hall settings.\n\n    - **to\\_hall\\_entry**: REQUIRED; String.\n      Target Hall-entry key for the IT-standard Hall setting of the same space-group type.\n\n    - **index**: REQUIRED; Integer.\n      Transform index.\n      For this table the value is `1` because the transform maps between settings of the same space group.\n\n    - **transform\\_convention**: REQUIRED; String.\n      The rule that fixed this transform among the valid ones (`identity`, `ita_axis_permutation`, `ita_origin_shift`, `ita_origin_shift_and_axis_permutation` or `cctbx`), as defined by `/defs/v0.1/properties/transformations/transform_convention`.\n      Wyckoff letters are invariant under the published transform: the letters of the setting are those of the standard setting transported through it.\n\n    - **affine\\_transformation**: REQUIRED; Dictionary.\n      Exact affine map for this setting transform.\n      It MUST follow `/defs/v0.1/properties/symmetry/affine_transformation`.\n      The transform convention is `x_from_hall = matrix * x_to_ref_hall + vector`, where `matrix` and `vector` are the fields inside `affine_transformation`.\n\nFor a Hall setting with two setting labels (three origin-choice-1 settings of space group 68), the transform is that of the primary label; the transform of the other label is in the `aliases` of the record in `spacegroup_setting_transforms`.\nDespite the source-to-standard purpose of the record, the stored affine map sends target-standard coordinates to source coordinates.\nTo convert a source coordinate to the standard setting, evaluate `matrix^-1 * (x_from_hall-vector)`.\nWith cell basis vectors arranged as columns, `B_standard = B_source * matrix`.\nThe transformed operation is `W_standard = matrix^-1*W_source*matrix` with translation `matrix^-1*(W_source*vector + w_source - vector)`.\nChanging between centered and primitive descriptions can change the determinant without changing the group index.",
     "properties": {
         "hall_entry": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hall_entry",
@@ -163,6 +168,36 @@ Changing between centered and primitive descriptions can change the determinant 
             "examples": [
                 2,
                 4
+            ]
+        },
+        "transform_convention": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/transformations/transform_convention",
+            "title": "Setting transform convention",
+            "x-optimade-type": "string",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "transform_convention",
+                "label": "transform_convention_transformations"
+            },
+            "type": [
+                "string",
+                "null"
+            ],
+            "description": "The rule that fixed a published setting transform among the valid ones.\n\nThe change of basis from the IT-standard setting of a space-group type to another setting is defined only up to an element of the normalizer of the standard group, and normalizer elements can permute Wyckoff letters within a Wyckoff set.\nThe published transforms make one documented choice per setting, and the published Wyckoff letters of every setting are derived from the same choice, so a position keeps its letter when it is mapped between settings with the published transforms.\nThis field names the rule that made the choice for the transform it accompanies, whose `affine_transformation` holds `matrix` P and `vector` p with `x_setting = P*x_standard + p`.\n\n**Requirements/Conventions**:\n\n- The value MUST be one of:\n\n    - `identity`: the setting is the IT-standard (reference) setting itself; the transform is the identity.\n    - `ita_axis_permutation`: an orthorhombic setting (space groups 16 to 74) named by an axis permutation (`ba-c`, `cab`, `-cba`, `bca`, `a-cb`); the transform is the pure signed axis permutation named by the setting code, with no origin shift.\n    - `ita_origin_shift`: origin choice 1 of one of the 24 space-group types with two origin choices, whose reference setting is origin choice 2; the transform is the pure translation that moves the origin to the inversion centre.\n      Of the translations that do so, the one for which the transported Wyckoff letters agree with the International Tables tabulation of the origin-choice-1 setting is used.\n    - `ita_origin_shift_and_axis_permutation`: an orthorhombic origin-choice-1 setting in a permuted axis setting; the origin shift above followed by the axis permutation.\n    - `cctbx`: every remaining setting (monoclinic cell choices and unique axes, rhombohedral axes); the change-of-basis operator computed by cctbx.\n      The International Tables tabulate Wyckoff letters for monoclinic settings only for unique axis b and unique axis c, cell choice 1, where this choice agrees with them; for the other monoclinic settings no tabulation exists, and other software can make another choice.\n\n- The field accompanies the transform of a setting (`hall_to_it_std_transform`, the records of `spacegroup_setting_transforms`) and the transform of an alias setting label (`aliases`, `setting_alias_wyckoff_letters`).",
+            "x-optimade-unit": "inapplicable",
+            "enum": [
+                "identity",
+                "ita_axis_permutation",
+                "ita_origin_shift",
+                "ita_origin_shift_and_axis_permutation",
+                "cctbx",
+                null
+            ],
+            "examples": [
+                "identity",
+                "ita_origin_shift"
             ]
         },
         "affine_transformation": {
@@ -366,6 +401,7 @@ Changing between centered and primitive descriptions can change the determinant 
             "it_number": 1,
             "to_hall_entry": "p_1",
             "index": 1,
+            "transform_convention": "identity",
             "affine_transformation": {
                 "matrix": [
                     [

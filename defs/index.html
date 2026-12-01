@@ -99,6 +99,10 @@ overflow-wrap: break-word;
 <p><strong>datasets</strong></p>
 <ul>
 <li>
+<p><strong><a href="v0.1/datasets/indicies">Dataset lookup indices</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/datasets/indicies"><code>https://schemas.httk.org/defs/v0.1/datasets/indicies</code></a></p>
+<p>Lookup tables of a dataset document: for each index, a map from a key string to the zero-based position of a record in one of the record collections of the document.</p>
+</li>
+<li>
 <p><strong><a href="v0.1/datasets/pointgroups">Point groups</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/datasets/pointgroups"><code>https://schemas.httk.org/defs/v0.1/datasets/pointgroups</code></a></p>
 <p>Ordered table of crystallographic point-group records.
 Each item contains point-group classification, finite point-group operations, conjugacy classes, and real and complex character tables generated from cctbx and spgrep.</p>
@@ -107,13 +111,13 @@ Each item contains point-group classification, finite point-group operations, co
 <p><strong><a href="v0.1/datasets/spacegroups">Space groups</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/datasets/spacegroups"><code>https://schemas.httk.org/defs/v0.1/datasets/spacegroups</code></a></p>
 <p>Ordered table of crystallographic space-group setting records.
 Each item describes one concrete Hall/International Tables setting of a space group, including symbols, classifications, symmetry operations, asymmetric-unit information, Wyckoff positions, and related auxiliary data.
-The companion top-level <code>indicies.index_hall_entry_to_spacegroups</code> lookup maps normalized Hall entries to indices in this list; it is not an OPTIMADE property.</p>
+The companion top-level <code>indicies.index_hall_entry_to_spacegroups</code> lookup maps normalized Hall entries to indices in this list; it is not an entry property (see <code>/defs/v0.1/datasets/indicies</code>).</p>
 </li>
 <li>
 <p><strong><a href="v0.1/datasets/transformations">Transformations</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/datasets/transformations"><code>https://schemas.httk.org/defs/v0.1/datasets/transformations</code></a></p>
 <p>Ordered table of crystallographic transformation records.
 Each item describes transformations and normalizer information for one concrete International Tables H-M entry.
-In <code>transformations_hm_entry.json.gz</code>, items are keyed for lookup by the companion top-level <code>indicies.index_hm_entry_to_transformations_per_hm_entry</code> object; that index is not an OPTIMADE property.</p>
+In <code>transformations_hm_entry.json.gz</code>, items are keyed for lookup by the companion top-level <code>indicies.index_hm_entry_to_transformations_per_hm_entry</code> object; that index is not an entry property (see <code>/defs/v0.1/datasets/indicies</code>).</p>
 </li>
 </ul>
 </li>
@@ -919,6 +923,10 @@ Point-group operations have a zero translation part, so the <code>screw_glide</c
 <p>Display-oriented renderings of the ITA-standard short Hermann-Mauguin symbol in <code>hm_short_std</code>.</p>
 </li>
 <li>
+<p><strong><a href="v0.1/properties/spacegroups/inferred">Inferred symbol row</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/inferred</code></a></p>
+<p>Whether the Hermann-Mauguin symbols of a space-group symbol row were synthesized rather than transcribed from the International Tables symbol table.</p>
+</li>
+<li>
 <p><strong><a href="v0.1/properties/spacegroups/is_centric">is centric</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/is_centric"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/is_centric</code></a></p>
 <p>Whether the space group contains an inversion operation <code>(W,w)</code> with <code>W = -I</code>.
 The inversion center need not be the coordinate origin; one such center is at <code>w/2</code> in fractional coordinates.
@@ -987,6 +995,10 @@ The plain string value is stored in the corresponding unsuffixed property; this 
 <p>Setting suffix or setting annotation extracted from the cctbx universal Hermann-Mauguin symbol in <code>hm_cctbx_universal</code>.</p>
 </li>
 <li>
+<p><strong><a href="v0.1/properties/spacegroups/setting_alias_wyckoff_letters">Wyckoff letters under alias setting labels</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters</code></a></p>
+<p>Wyckoff letters of the positions of a Hall setting under each of its alias International Tables setting labels.</p>
+</li>
+<li>
 <p><strong><a href="v0.1/properties/spacegroups/setting_it_nc">International Tables setting code n:c</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc</code></a></p>
 <p>International Tables setting identifier in <code>n:c</code> notation.</p>
 </li>
@@ -1020,11 +1032,9 @@ The plain string value is stored in the corresponding unsuffixed property; this 
 </li>
 <li>
 <p><strong><a href="v0.1/properties/spacegroups/symops_generators">Symmetry operation generators</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators</code></a></p>
-<p>Generator subset of the finite symmetry-operation list for a space-group setting.
+<p>Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.
 Composition of these operations, with translations reduced modulo integer cell translations, generates <code>symops</code>, including the centering translations.
-Integer cell translations are implicit generators of the infinite space group.
-The generator selects operations greedily; the list is not promised to have the smallest possible cardinality.
-Identity is omitted, so the P1 list is empty.</p>
+Integer cell translations are implicit generators of the infinite space group.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/spacegroups/symops_mod_centering">Symmetry operations modulo centering translations</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_mod_centering"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_mod_centering</code></a></p>
@@ -1223,7 +1233,11 @@ A <code>null</code> value indicates that the time step is unknown.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/affine_normalizer_cosets">Affine normalizer cosets</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/affine_normalizer_cosets"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/affine_normalizer_cosets</code></a></p>
-<p>Runtime list of bounded affine normalizer coset representatives modulo the space group.</p>
+<p>Runtime list of bounded affine normalizer coset representatives modulo the space group and the continuous normalizer translations.</p>
+</li>
+<li>
+<p><strong><a href="v0.1/properties/transformations/aliases">Setting-label aliases of a setting transform</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/aliases"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/aliases</code></a></p>
+<p>Further International Tables setting labels of a Hall setting, each with the setting transform that belongs to that label.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/backward_lift_criteria">Backward lift criteria</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/backward_lift_criteria"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/backward_lift_criteria</code></a></p>
@@ -1259,15 +1273,23 @@ A <code>null</code> value indicates that the time step is unknown.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/maximal_subgroup_relations">Maximal subgroup relations</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/maximal_subgroup_relations"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/maximal_subgroup_relations</code></a></p>
-<p>Maximal non-isomorphic subgroup relations for International Tables space-group types.</p>
+<p>Maximal subgroup relations for International Tables space-group types, projected to subgroup type, index and kind.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/n_coset_representatives">Number of coset representatives</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_coset_representatives"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_coset_representatives</code></a></p>
-<p>Number of nontrivial coset representatives retained after deduplication modulo the space group.</p>
+<p>Number of nontrivial cosets, one representative each, found by the bounded candidate search before metric-compatibility filtering.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/n_cosets">Number of cosets</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_cosets"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_cosets</code></a></p>
 <p>Number of affine normalizer coset representatives stored for the setting.</p>
+</li>
+<li>
+<p><strong><a href="v0.1/properties/transformations/n_distinct_cosets">Number of distinct cosets</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_distinct_cosets"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_distinct_cosets</code></a></p>
+<p>Number of affine-normalizer cosets listed in the <code>affine_normalizer_cosets</code> list of the containing record.</p>
+</li>
+<li>
+<p><strong><a href="v0.1/properties/transformations/n_distinct_orthogonal_cosets">Number of distinct orthogonal cosets</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_distinct_orthogonal_cosets"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_distinct_orthogonal_cosets</code></a></p>
+<p>Number of affine-normalizer cosets listed in the <code>orthogonal_affine_normalizer_cosets</code> list of the containing record.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/n_linear_parts">Number of linear parts</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_linear_parts"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_linear_parts</code></a></p>
@@ -1292,7 +1314,7 @@ This is not the number of all linear matrices tested: candidates whose affine no
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/orthogonal_affine_normalizer_cosets">Orthogonal affine normalizer cosets</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/orthogonal_affine_normalizer_cosets"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/orthogonal_affine_normalizer_cosets</code></a></p>
-<p>Runtime list of orthogonal signed-permutation affine normalizer coset representatives modulo the space group.</p>
+<p>Runtime list of orthogonal signed-permutation affine normalizer coset representatives modulo the space group and the continuous normalizer translations.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/same_space_group_affine_images_std">Same-space-group affine images in the standard setting</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/same_space_group_affine_images_std"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/same_space_group_affine_images_std</code></a></p>
@@ -1309,6 +1331,10 @@ This is not the number of all linear matrices tested: candidates whose affine no
 <li>
 <p><strong><a href="v0.1/properties/transformations/to_hall_entry">To Hall entry</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/to_hall_entry"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/to_hall_entry</code></a></p>
 <p>Target Hall-entry key to which a setting transform maps the current Hall setting.</p>
+</li>
+<li>
+<p><strong><a href="v0.1/properties/transformations/transform_convention">Setting transform convention</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/transform_convention"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/transform_convention</code></a></p>
+<p>The rule that fixed a published setting transform among the valid ones.</p>
 </li>
 <li>
 <p><strong><a href="v0.1/properties/transformations/transformations_per_hm_entry">Transformations per H-M entry</a></strong> (property) - <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/transformations_per_hm_entry"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/transformations_per_hm_entry</code></a></p>

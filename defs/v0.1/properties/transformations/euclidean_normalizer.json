@@ -15,7 +15,7 @@
         "object",
         "null"
     ],
-    "description": "Finite Euclidean normalizer operations for one crystallographic space-group setting.\n\nThe Euclidean normalizer consists of metric-preserving affine operations that normalize the space group in the chosen setting.\nThese operations are useful for algorithms that need to compare or enumerate equivalent descriptions of the same setting under rigid crystallographic changes of coordinates.\n\nThis object is generated from the finite Euclidean normalizer operations exposed by cctbx.\nIt is not a bounded candidate search table.\nTherefore fields such as `candidate_set`, `candidate_sets`, and bounded-search `bounds` do not belong to this property.\n\nThis property is one of three related normalizer tables for a setting:\nthis property holds the finite Euclidean normalizer operations obtained from cctbx,\n`orthogonal_affine_normalizer` holds the older bounded coset table restricted to signed-permutation linear parts,\nand `affine_normalizer` holds the bounded coset table generated from unimodular integer linear parts.\nContinuous origin-shift freedoms are described separately by `continuous_normalizer`.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **normalizer\\_kind**: REQUIRED; String.\n      Kind label for this normalizer contribution.\n      For this property the value is `euclidean`.\n\n    - **n\\_centering\\_translations**: REQUIRED; Integer.\n      Number of centering translations represented in the underlying Euclidean normalizer operation construction.\n\n    - **n\\_pointgroup\\_symops**: REQUIRED; Integer.\n      Number of point-group symmetry operations represented before centering translations are combined with them.\n\n    - **n\\_symops**: REQUIRED; Integer.\n      Number of Euclidean normalizer operations listed in `symops`.\n      This value MUST equal the length of `symops`.\n\n    - **n\\_linear\\_parts**: REQUIRED; Integer.\n      Number of distinct linear matrix parts represented in `symops`.\n\n    - **symops**: REQUIRED; List of dictionaries.\n      Finite Euclidean normalizer operations for the setting.\n      Each item follows `/defs/v0.1/properties/symmetry/op`.\n\n    - **symops\\_mod\\_centering**: REQUIRED; List of dictionaries.\n      Euclidean normalizer operations factorized modulo the centering translations of the setting.\n      This keeps one operation for each linear part and translation class modulo centering, while `symops` keeps the complete operation list.\n      Each item follows `/defs/v0.1/properties/symmetry/op`.\n\nThis is the finite operation list of the group obtained by expanding cctbx's additional Euclidean-normalizer generators, represented modulo integer translations of the recorded cell.\nIt includes the original space-group operations and the identity, unlike the nontrivial coset lists in the two affine-normalizer properties.\nThe normalizer's `n_centering_translations` counts its own pure-translation representatives, which can outnumber the centering translations of the original space group.\nIts `n_pointgroup_symops` equals `n_linear_parts`, and `n_symops = n_centering_translations * n_pointgroup_symops`.\nHowever, `symops_mod_centering` is factored by the original space group's `centering_translations` supplied in the containing H-M record.\nIts length is therefore `n_symops` divided by the length of that outer list and need not equal the normalizer's `n_pointgroup_symops`.",
+    "description": "Finite Euclidean normalizer operations for one crystallographic space-group setting.\n\nThe Euclidean normalizer consists of metric-preserving affine operations that normalize the space group in the chosen setting.\nIt is taken for a generic metric of the lattice type, and it is listed modulo integer translations and modulo its continuous translations (see `continuous_normalizer`).\nThese operations are useful for algorithms that need to compare or enumerate equivalent descriptions of the same setting under rigid crystallographic changes of coordinates.\n\nThis object is generated from the space group, the additional Euclidean-normalizer generators tabulated by cctbx, and the discrete normalizer translations (the permissible origin shifts obtained from the structure seminvariants).\nIt is not a bounded candidate search table.\nTherefore fields such as `candidate_set`, `candidate_sets`, and bounded-search `bounds` do not belong to this property.\n\nThis property is one of three related normalizer tables for a setting:\nthis property holds the finite Euclidean normalizer operations obtained from cctbx,\n`orthogonal_affine_normalizer` holds the older bounded coset table restricted to signed-permutation linear parts,\nand `affine_normalizer` holds the bounded coset table generated from unimodular integer linear parts.\nContinuous origin-shift freedoms are described separately by `continuous_normalizer`.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **normalizer\\_kind**: REQUIRED; String.\n      Kind label for this normalizer contribution.\n      For this property the value is `euclidean`.\n\n    - **n\\_centering\\_translations**: REQUIRED; Integer.\n      Number of pure translations of the normalizer, i.e. the length of `normalizer_translations`.\n\n    - **n\\_space\\_group\\_centering\\_translations**: REQUIRED; Integer.\n      Number of those translations that are centering translations of the space group itself.\n\n    - **normalizer\\_translations**: REQUIRED; List of lists.\n      The pure translations in `symops`: the centering translations of the space group and the normalizer's own translations.\n\n    - **index\\_in\\_normalizer**: REQUIRED; Integer.\n      Index of the space group in the listed normalizer.\n\n    - **n\\_pointgroup\\_symops**: REQUIRED; Integer.\n      Number of point-group symmetry operations represented before centering translations are combined with them.\n\n    - **n\\_symops**: REQUIRED; Integer.\n      Number of Euclidean normalizer operations listed in `symops`.\n      This value MUST equal the length of `symops`.\n\n    - **n\\_linear\\_parts**: REQUIRED; Integer.\n      Number of distinct linear matrix parts represented in `symops`.\n\n    - **symops**: REQUIRED; List of dictionaries.\n      Finite Euclidean normalizer operations for the setting.\n      Each item follows `/defs/v0.1/properties/symmetry/op`.\n\n    - **symops\\_mod\\_centering**: REQUIRED; List of dictionaries.\n      Euclidean normalizer operations factorized modulo the centering translations of the setting.\n      This keeps one operation for each linear part and translation class modulo centering, while `symops` keeps the complete operation list.\n      Each item follows `/defs/v0.1/properties/symmetry/op`.\n\nThis is the finite operation list of the group generated by the space group, cctbx's additional Euclidean-normalizer generators and the discrete normalizer translations, represented modulo integer translations of the recorded cell and modulo the continuous normalizer translations: it is the union of the cosets `n*G`, one for each coset of the space group G and the continuous translations in the normalizer, the identity representing G itself.\nEvery operation has its translation reduced into [0, 1), and the list is sorted by `xyz`.\nIt includes the original space-group operations and the identity, unlike the nontrivial coset lists in the two affine-normalizer properties; it equals G together with the cosets flagged `is_orthogonal` in `affine_normalizer`.\nThe normalizer's `n_centering_translations` counts its own pure translations (`normalizer_translations`), which comprise the centering translations of the space group (`n_space_group_centering_translations` of them) and the permissible origin shifts, and can therefore outnumber the centering translations of the original space group.\n`index_in_normalizer` is the number of cosets of G in the listed normalizer, so `n_symops = index_in_normalizer * n` where n is the number of operations of the space group in the same cell (`n_symops` of its `spacegroups` record).\nIts `n_pointgroup_symops` equals `n_linear_parts`, and `n_symops = n_centering_translations * n_pointgroup_symops`.\nHowever, `symops_mod_centering` is factored by the original space group's `centering_translations` supplied in the containing H-M record.\nIts length is therefore `n_symops` divided by the length of that outer list and need not equal the normalizer's `n_pointgroup_symops`.\n\nThe example is the record of P1 (No. 1), whose normalizer translations are all continuous, so that only the inversion is added to the group.",
     "properties": {
         "normalizer_kind": {
             "x-optimade-type": "string",
@@ -31,25 +31,142 @@
             ]
         },
         "n_centering_translations": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/n_centering_translations",
-            "title": "Number of centering translations",
             "x-optimade-type": "integer",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "n_centering_translations",
-                "label": "n_centering_translations_spacegroups"
-            },
+            "x-optimade-unit": "inapplicable",
             "type": [
                 "integer",
                 "null"
             ],
-            "description": "Number of centering translations in the conventional cell of the space-group setting.\n\nWhen the entry contains a `centering_translations` list, this value MUST equal its length.",
-            "x-optimade-unit": "inapplicable",
+            "description": "Number of pure translations of the listed Euclidean normalizer, modulo integer translations: the centering translations of the space group together with the normalizer's own discrete translations.\n\nUnlike `n_centering_translations` of a space-group record, it MUST equal the length of `normalizer_translations`, not that of the `centering_translations` of the containing record; the number of centering translations of the space group is `n_space_group_centering_translations`.",
             "examples": [
                 1,
-                2
+                8
+            ]
+        },
+        "n_space_group_centering_translations": {
+            "x-optimade-type": "integer",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "integer",
+                "null"
+            ],
+            "description": "Number of centering translations of the space group itself (the zero translation included), i.e. the number of entries of `normalizer_translations` that belong to the space group.\n\nIt MUST equal the length of the `centering_translations` of the containing record and `n_centering_translations` of the space-group record of the setting, and it divides `n_centering_translations`.",
+            "examples": [
+                1,
+                4
+            ]
+        },
+        "normalizer_translations": {
+            "x-optimade-type": "list",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "The pure translations among the operations of the listed Euclidean normalizer, as exact fractional vectors.\n\n**Requirements/Conventions**:\n\n- The list contains every operation of `symops` with identity linear part, by its translation vector, and nothing else.\n- It comprises the centering translations of the space group and the normalizer's own translations (the permissible origin shifts), each modulo integer translations and modulo the continuous normalizer translations, with components in [0, 1).\n- Entries are sorted in ascending lexicographic order of their exact components, so the zero vector comes first.\n- Its length is `n_centering_translations`.\n\nExample: for P-1 (No. 2) the eight translations with components 0 or 1/2.",
+            "items": {
+                "x-optimade-type": "list",
+                "x-optimade-unit": "inapplicable",
+                "x-optimade-dimensions": {
+                    "names": [
+                        "dim_lattice"
+                    ],
+                    "sizes": [
+                        3
+                    ]
+                },
+                "type": [
+                    "array"
+                ],
+                "description": "One translation vector in fractional coordinates.",
+                "items": {
+                    "$id": "https://schemas.httk.org/defs/v0.1/properties/core/fraction",
+                    "title": "Fraction",
+                    "x-optimade-type": "string",
+                    "x-optimade-definition": {
+                        "label": "fraction_core",
+                        "kind": "property",
+                        "version": "0.1.0",
+                        "format": "1.3",
+                        "name": "fraction"
+                    },
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "A numerical representation formed as the quotient of two numbers represented as a string.",
+                    "examples": [
+                        "2/3",
+                        "5/42",
+                        "10",
+                        "0"
+                    ],
+                    "x-optimade-unit": "inapplicable"
+                }
+            },
+            "examples": [
+                [
+                    [
+                        "0",
+                        "0",
+                        "0"
+                    ]
+                ],
+                [
+                    [
+                        "0",
+                        "0",
+                        "0"
+                    ],
+                    [
+                        "0",
+                        "0",
+                        "1/2"
+                    ],
+                    [
+                        "0",
+                        "1/2",
+                        "0"
+                    ],
+                    [
+                        "0",
+                        "1/2",
+                        "1/2"
+                    ],
+                    [
+                        "1/2",
+                        "0",
+                        "0"
+                    ],
+                    [
+                        "1/2",
+                        "0",
+                        "1/2"
+                    ],
+                    [
+                        "1/2",
+                        "1/2",
+                        "0"
+                    ],
+                    [
+                        "1/2",
+                        "1/2",
+                        "1/2"
+                    ]
+                ]
+            ]
+        },
+        "index_in_normalizer": {
+            "x-optimade-type": "integer",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "integer",
+                "null"
+            ],
+            "description": "Index of the space group G in the listed Euclidean normalizer, modulo the continuous normalizer translations: the number of cosets of G in the normalizer, the trivial coset included.\n\nIt MUST equal `n_symops` of the normalizer divided by the number of operations of G in the same cell (`n_symops` of the space-group record); it is the number of cosets flagged `is_orthogonal` in `affine_normalizer` plus one.\n\nExamples: 2 for P1 (No. 1); 8 for P-1 (No. 2) and P4 (No. 75); 2 for Fm-3m (No. 225).",
+            "examples": [
+                2,
+                8
             ]
         },
         "n_pointgroup_symops": {
@@ -1032,6 +1149,15 @@
         {
             "normalizer_kind": "euclidean",
             "n_centering_translations": 1,
+            "n_space_group_centering_translations": 1,
+            "normalizer_translations": [
+                [
+                    "0",
+                    "0",
+                    "0"
+                ]
+            ],
+            "index_in_normalizer": 2,
             "n_pointgroup_symops": 2,
             "n_symops": 2,
             "n_linear_parts": 2,

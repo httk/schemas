@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.css" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/katex/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex/dist/contrib/mathtex-script-type.min.js" defer></script>
+    <title>Setting-label aliases of a setting transform</title>
+    <style>
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #FF0000 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #0044DD } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #0000FF; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #880000 } /* Name.Constant */
+.codehilite .nd { color: #AA22FF } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #0000FF } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #0000FF; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #AA22FF; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #bbbbbb } /* Text.Whitespace */
+.codehilite .mb { color: #666666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #0000FF } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666666 } /* Literal.Number.Integer.Long */
+
+.codehilite code, .codehilite pre{
+overflow: auto;
+overflow-wrap: break-word;
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@500;600&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet"><style>:root{--theme-name:"twilight";--paper:\#f7f2e8;--ink:\#112b2e;--ink-soft:\#4f686c;--line:rgba(17,43,46,0.2);--accent:\#cf5a2f;--accent-rgb:207,90,47;--accent-soft:\#f1d9c7;--panel:\#f8f1e6;--surface:\#fffdfa;--surface-soft:\#faf4ea;--table-head:\#f6efe2;--bg-layer-a:\#edd6be;--bg-layer-b:\#d2e6e0;--bg-base-a:\#f7f1e6;--bg-base-b:\#ece2d1;--shadow:0 12px 26px rgba(17,43,46,0.1);}html[data-theme="dark"]{--theme-name:"dark";--paper:\#090a0b;--ink:\#e9edf5;--ink-soft:\#9ba9bc;--line:rgba(230,236,245,0.22);--accent:\#ff9b6d;--accent-rgb:255,155,109;--accent-soft:rgba(255,155,109,0.2);--panel:\#141821;--surface:\#16181c;--surface-soft:\#1a1f28;--table-head:\#16181c;--bg-layer-a:\#212736;--bg-layer-b:\#111724;--bg-base-a:\#06080d;--bg-base-b:\#0d1118;--shadow:0 12px 30px rgba(0,0,0,0.42);}html[data-theme="light"]{--theme-name:"light";--paper:\#ffffff;--ink:\#1c2a3a;--ink-soft:\#5c6b7f;--line:rgba(27,52,84,0.2);--accent:\#b44f28;--accent-rgb:180,79,40;--accent-soft:\#f8ddd2;--panel:\#f9fbff;--surface:\#ffffff;--surface-soft:\#f6f9ff;--table-head:\#f4f6fb;--bg-layer-a:\#e9f0ff;--bg-layer-b:\#e6f5ee;--bg-base-a:\#ffffff;--bg-base-b:\#f2f8ff;--shadow:0 12px 26px rgba(16,28,46,0.08);}html{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 4%, var(--bg-layer-a), transparent 52%),radial-gradient(circle at 88% 86%, var(--bg-layer-b), transparent 50%),linear-gradient(150deg, var(--bg-base-a), var(--bg-base-b) 72%);}body{max-width:1100px;margin:0 auto;padding:24px 24px 56px;font-family:"Instrument Sans","Segoe UI",system-ui,sans-serif;color:var(--ink);line-height:1.55;}h1,h2,h3,h4{font-family:"Fraunces",Georgia,serif;line-height:1.2;color:var(--ink);}h1{font-size:clamp(28px,4vw,42px);margin:0 0 0.6ex;}h2{font-size:clamp(22px,3vw,30px);margin:1.4em 0 0.5ex;border-bottom:1px solid var(--line);padding-bottom:6px;}h3{font-size:clamp(18px,2.2vw,24px);margin:1.2em 0 0.4ex;}a{color:var(--accent);text-decoration:none;}a:hover{text-decoration:underline;}code,pre,kbd,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;}code{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:0.92em;}pre{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;overflow-x:auto;box-shadow:var(--shadow);}pre code{background:transparent;border:0;padding:0;}table{border-collapse:collapse;width:100%;margin:12px 0;background:var(--surface);border-radius:12px;overflow:hidden;box-shadow:var(--shadow);}th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}th{background:var(--table-head);font-family:"Fraunces",Georgia,serif;font-weight:600;}tr:last-child td{border-bottom:0;}ul,ol{padding-left:24px;}hr{border:0;border-top:1px solid var(--line);margin:24px 0;}blockquote{border-left:3px solid var(--accent);margin:12px 0;padding:4px 14px;color:var(--ink-soft);background:var(--surface);border-radius:0 8px 8px 0;}.httk-header{display:flex;align-items:center;gap:18px;padding:8px 0 18px;border-bottom:1px solid var(--line);margin:0 0 28px;}.httk-brand{display:flex;align-items:center;gap:14px;color:inherit;flex:1;}.httk-logo-link{display:block;line-height:0;}.httk-title a{color:inherit;text-decoration:none;}.httk-title a:hover{text-decoration:underline;}.httk-header img{width:clamp(56px,7vw,80px);height:auto;display:block;}.httk-header .httk-title{font-family:"Fraunces",Georgia,serif;font-size:clamp(20px,2.4vw,26px);font-weight:600;line-height:1.15;}.httk-header .httk-title small{display:block;font-family:"Instrument Sans",sans-serif;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:2px;letter-spacing:0.02em;}.httk-prerelease-note{color:#c00000;font-size:13px;font-weight:600;text-align:right;margin:-20px 0 24px;}.theme-switch{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px;background:var(--surface-soft);box-shadow:var(--shadow);}.theme-btn{border:1px solid transparent;border-radius:999px;background:transparent;color:var(--ink-soft);width:38px;height:38px;padding:0;display:inline-grid;place-content:center;cursor:pointer;transition:color 150ms ease, border-color 150ms ease, background 150ms ease;}.theme-btn:hover,.theme-btn:focus-visible{color:var(--ink);border-color:var(--line);outline:none;}.theme-btn.is-active{color:var(--ink);border-color:rgba(var(--accent-rgb),0.58);background:rgba(var(--accent-rgb),0.16);}.theme-icon{width:20px;height:20px;display:block;}</style><script>(function(){try{var t=window.localStorage.getItem("httk_theme");if(t!=="dark"&&t!=="twilight"&&t!=="light")t="twilight";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","twilight");}})();</script>
+  </head>
+<body>
+<header class="httk-header"><div class="httk-brand"><a class="httk-logo-link" href="https://www.httk.org"><img src="https://www.httk.org/img/httk-logo-curves.svg" alt="httk"></a><div class="httk-title"><a href="http://schemas.httk.org"><i>httk</i> property definitions</a><small>Property definitions using the <a href="https://schemas.optimade.org/">OPTIMADE property definition format,</a> hosted by <i>httk</i></a></small></div></div><div class="theme-switch" role="group" aria-label="Theme"><button type="button" class="theme-btn" data-theme-option="dark" aria-label="Use dark theme" title="Dark mode"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5C8.13401 5 5 8.13401 5 12C5 15.866 8.13401 19 12 19C15.171 19 18.1395 17.1814 19 14.2899"/><path d="M19 14C18.8319 14 18.6652 13.9941 18.5 13.9824C12.5 15 9.50001 11.5 12 5"/></svg></button><button type="button" class="theme-btn" data-theme-option="twilight" aria-label="Use twilight theme" title="Twilight mode"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 15C8 12.7909 9.79086 11 12 11C14.2091 11 16 12.7909 16 15"/><line x1="12" y1="8" x2="12" y2="6"/><line x1="5" y1="15" x2="3" y2="15"/><line x1="21" y1="15" x2="19" y2="15"/><line x1="19.071" y1="8.34317" x2="17.6568" y2="9.75738"/><line x1="5.41421" y1="9" x2="6.82843" y2="10.4142"/></svg></button><button type="button" class="theme-btn" data-theme-option="light" aria-label="Use light theme" title="Light mode"><svg class="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="8" height="8" rx="4"/><line x1="12" y1="5" x2="12" y2="3"/><line x1="5" y1="12" x2="3" y2="12"/><line x1="7.75739" y1="16.6569" x2="6.34317" y2="18.0711"/><line x1="16.728" y1="17.3137" x2="18.1422" y2="18.7279"/><line x1="12" y1="21" x2="12" y2="19"/><line x1="21" y1="12" x2="19" y2="12"/><line x1="19.071" y1="5.34317" x2="17.6568" y2="6.75738"/><line x1="5.41421" y1="6" x2="6.82843" y2="7.41421"/></svg></button></div></header><div class="httk-prerelease-note">Note: prerelease version v0.1, subject to change</div><script>(function(){var K="httk_theme",D="twilight",O={dark:1,twilight:1,light:1};var r=document.documentElement;var btns=Array.from(document.querySelectorAll("[data-theme-option]"));function n(v){if(typeof v!=="string")return D;var l=v.trim().toLowerCase();return O[l]?l:D;}function apply(t){var a=n(t);r.setAttribute("data-theme",a);btns.forEach(function(b){var o=n(b.getAttribute("data-theme-option"));b.classList.toggle("is-active",o===a);b.setAttribute("aria-pressed",o===a?"true":"false");});}var s=null;try{s=window.localStorage.getItem(K);}catch(e){}apply(s||r.getAttribute("data-theme")||D);btns.forEach(function(b){b.addEventListener("click",function(){var x=n(b.getAttribute("data-theme-option"));apply(x);try{window.localStorage.setItem(K,x);}catch(e){}});});})();</script><h1>Setting-label aliases of a setting transform (property)</h1>
+<p>This page documents an <a href="https://www.optimade.org/">OPTIMADE</a> <a href="https://schemas.optimade.org/#definitions">Property Definition</a>. See <a href="https://schemas.optimade.org/">https://schemas.optimade.org/</a> for more information.</p>
+<p><strong>ID: <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/aliases"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/aliases</code></a></strong><br>
+<strong>Definition name:</strong> <code>aliases</code></p>
+<p><strong>Property name:</strong> Setting-label aliases of a setting transform<br>
+<strong>Description:</strong> Further International Tables setting labels of a Hall setting, each with the setting transform that belongs to that label.<br>
+<strong>Type:</strong> list  </p>
+<p>Three Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (<code>68:1</code>/<code>68:1ba-c</code>, <code>68:1cab</code>/<code>68:1-cba</code>, <code>68:1bca</code>/<code>68:1a-cb</code>).
+Their symmetry operations are identical, but the conventional transforms to the standard setting differ between the two labels, by an element of the normalizer of the standard group, and so do the Wyckoff letters of some positions.
+The containing setting-transform record describes the primary label (its own <code>hm_entry</code>); this list describes the other label.</p>
+<p><strong>Requirements/Conventions</strong>:</p>
+<ul>
+<li>It is present only on the setting-transform records of Hall settings with more than one setting label, and MUST be omitted, not empty, otherwise.</li>
+<li>Each item MUST contain <code>setting_it_nc</code> and <code>hm_entry</code> (the alias label), <code>transform_convention</code> and <code>affine_transformation</code> (the transform belonging to that label).</li>
+<li><code>affine_transformation</code> holds <code>matrix</code> P and <code>vector</code> p with <code>x_setting = P*x_standard + p</code>, as for the containing record, which it shares <code>hall_entry</code>, <code>it_number</code> and <code>to_hall_entry</code> with.</li>
+<li>The alias <code>hm_entry</code> values are keys of the H-M-entry index of the dataset and resolve to the containing record.</li>
+<li>The Wyckoff letters a position has under an alias label are listed in <code>setting_alias_wyckoff_letters</code> of the space-group record.</li>
+</ul>
+<p><strong>Examples:</strong></p>
+<ul>
+<li><code>[{"setting_it_nc": "68:1ba-c", "hm_entry": "C c c b:1", "transform_convention": "ita_origin_shift_and_axis_permutation", "affine_transformation": {"matrix": [["0", "1", "0"], ["1", "0", "0"], ["0", "0", "-1"]], "vector": ["3/4", "0", "1/4"]}}]</code></li>
+</ul>
+<p><strong>Formats:</strong> [<a href="aliases.json">JSON</a>] [<a href="aliases.md">MD</a>]</p>
+<p><strong>JSON definition:</strong></p>
+<div class="codehilite"><pre><span></span><code><span class="p">{</span>
+<span class="w">    </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/transformations/aliases"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"$schema"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.optimade.org/meta/v1.3/optimade/property_definition.json"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Setting-label aliases of a setting transform"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"list"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aliases"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"aliases_transformations"</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="s2">"array"</span><span class="p">,</span>
+<span class="w">        </span><span class="s2">"null"</span>
+<span class="w">    </span><span class="p">],</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Further International Tables setting labels of a Hall setting, each with the setting transform that belongs to that label.\n\nThree Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (`68:1`/`68:1ba-c`, `68:1cab`/`68:1-cba`, `68:1bca`/`68:1a-cb`).\nTheir symmetry operations are identical, but the conventional transforms to the standard setting differ between the two labels, by an element of the normalizer of the standard group, and so do the Wyckoff letters of some positions.\nThe containing setting-transform record describes the primary label (its own `hm_entry`); this list describes the other label.\n\n**Requirements/Conventions**:\n\n- It is present only on the setting-transform records of Hall settings with more than one setting label, and MUST be omitted, not empty, otherwise.\n- Each item MUST contain `setting_it_nc` and `hm_entry` (the alias label), `transform_convention` and `affine_transformation` (the transform belonging to that label).\n- `affine_transformation` holds `matrix` P and `vector` p with `x_setting = P*x_standard + p`, as for the containing record, which it shares `hall_entry`, `it_number` and `to_hall_entry` with.\n- The alias `hm_entry` values are keys of the H-M-entry index of the dataset and resolve to the containing record.\n- The Wyckoff letters a position has under an alias label are listed in `setting_alias_wyckoff_letters` of the space-group record."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"object"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"One alias setting label with its own setting transform."</span><span class="p">,</span>
+<span class="w">        </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">            </span><span class="s2">"setting_it_nc"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"hm_entry"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"transform_convention"</span><span class="p">,</span>
+<span class="w">            </span><span class="s2">"affine_transformation"</span>
+<span class="w">        </span><span class="p">],</span>
+<span class="w">        </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"setting_it_nc"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"International Tables setting code n:c"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"setting_it_nc"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"setting_it_nc_spacegroups"</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"null"</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"International Tables setting identifier in `n:c` notation.\n\nThe part before the colon is the International Tables space-group number.\nThe part after the colon is the coordinate-system or origin-choice qualifier used to distinguish settings that share the same IT number.\n\n**Requirements/Conventions**:\n\n- Triclinic, hexagonal, and many unique settings use only the IT number, for example `1`.\n- Monoclinic settings use qualifiers such as `b1`, `-b1`, `c2`, or `a3`.\n- Orthorhombic settings use qualifiers such as `abc`, `cab`, `1abc`, or `2bca` when needed.\n- Tetragonal and cubic origin choices use qualifiers such as `1` and `2`; trigonal axis choices use qualifiers such as `H` and `R`."</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"2"</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_entry"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Hermann-Mauguin entry"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hm_entry"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"hm_entry_spacegroups"</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"null"</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The Hermann-Mauguin entry label for a conventional space-group setting from table A1.4.2.7 of the [International Tables for Crystallography (2006). Volume B, Reciprocal space. ISBN: 978-0-7923-6592-1, doi:10.1107/97809553602060000102](https://doi.org/10.1107/97809553602060000102).\n\nThe symbol is a full Hermann-Mauguin-style setting label, except that:\n\n* The older glide-plane letters are used, rather than the newer `e` notation introduced in the Fourth Edition of the International Tables for Crystallography (1995) for the space groups Aem2 (39), Aea2 (41), Cmce (64), Cmme (67) and Ccce (68).\n* When necessary to disambiguate the 530 conventional settings, an origin-choice suffix (`:1`, `:2`) is used.\n\n**Requirements/Conventions**:\n\n- The value MUST be written as a plain string with spaces between Hermann-Mauguin symbol parts.\n- The disambiguation suffix MUST be a colon `:`  and an integer appended to the string without whitespace, for example `:1` or `:2`.\n\nThis lookup key preserves capitalization and spaces: unlike `hall_entry`, it is not lowercased or underscore-normalized.\nH-M entries and their aliases are resolved through the dataset's H-M-entry index; more than one conventional label can identify the same generated Hall record.\nThis label selects a setting convention; use the embedded affine operations to perform coordinate transformations."</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"P 1"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"C c c a:1"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"C c c b:2"</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"transform_convention"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/transformations/transform_convention"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Setting transform convention"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transform_convention"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"transform_convention_transformations"</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"null"</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"The rule that fixed a published setting transform among the valid ones.\n\nThe change of basis from the IT-standard setting of a space-group type to another setting is defined only up to an element of the normalizer of the standard group, and normalizer elements can permute Wyckoff letters within a Wyckoff set.\nThe published transforms make one documented choice per setting, and the published Wyckoff letters of every setting are derived from the same choice, so a position keeps its letter when it is mapped between settings with the published transforms.\nThis field names the rule that made the choice for the transform it accompanies, whose `affine_transformation` holds `matrix` P and `vector` p with `x_setting = P*x_standard + p`.\n\n**Requirements/Conventions**:\n\n- The value MUST be one of:\n\n    - `identity`: the setting is the IT-standard (reference) setting itself; the transform is the identity.\n    - `ita_axis_permutation`: an orthorhombic setting (space groups 16 to 74) named by an axis permutation (`ba-c`, `cab`, `-cba`, `bca`, `a-cb`); the transform is the pure signed axis permutation named by the setting code, with no origin shift.\n    - `ita_origin_shift`: origin choice 1 of one of the 24 space-group types with two origin choices, whose reference setting is origin choice 2; the transform is the pure translation that moves the origin to the inversion centre.\n      Of the translations that do so, the one for which the transported Wyckoff letters agree with the International Tables tabulation of the origin-choice-1 setting is used.\n    - `ita_origin_shift_and_axis_permutation`: an orthorhombic origin-choice-1 setting in a permuted axis setting; the origin shift above followed by the axis permutation.\n    - `cctbx`: every remaining setting (monoclinic cell choices and unique axes, rhombohedral axes); the change-of-basis operator computed by cctbx.\n      The International Tables tabulate Wyckoff letters for monoclinic settings only for unique axis b and unique axis c, cell choice 1, where this choice agrees with them; for the other monoclinic settings no tabulation exists, and other software can make another choice.\n\n- The field accompanies the transform of a setting (`hall_to_it_std_transform`, the records of `spacegroup_setting_transforms`) and the transform of an alias setting label (`aliases`, `setting_alias_wyckoff_letters`)."</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"enum"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"identity"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"ita_axis_permutation"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"ita_origin_shift"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"ita_origin_shift_and_axis_permutation"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"cctbx"</span><span class="p">,</span>
+<span class="w">                    </span><span class="kc">null</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"identity"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"ita_origin_shift"</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">},</span>
+<span class="w">            </span><span class="nt">"affine_transformation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/symmetry/affine_transformation"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Affine transformation"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"affine_transformation"</span><span class="p">,</span>
+<span class="w">                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"affine_transformation_symmetry"</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="s2">"object"</span><span class="p">,</span>
+<span class="w">                    </span><span class="s2">"null"</span>
+<span class="w">                </span><span class="p">],</span>
+<span class="w">                </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"An affine transformation acting on fractional crystallographic coordinates.\n\nAn invertible affine transformation preserves collinearity and parallelism, but need not preserve Euclidean distances or angles.\nA singular affine map can collapse a line or plane to a lower-dimensional image.\nThe transformation is represented by a 3 by 3 matrix and a 3-vector, both serialized with exact string entries.\nWith column vectors, the map is `u_out = matrix * u_in + vector`; matrix rows specify the three output components.\nThe containing property identifies whether `u_in` denotes fractional coordinates or abstract Wyckoff parameters and identifies the input and output settings.\nNo wrapping modulo lattice translations is implicit in this equation; apply any required periodic reduction only in the specified output setting.\nThe transformation may, for example, represent an operation within one setting, a setting transform, a subgroup embedding, a normalizer representative, or a parametric coordinate map for a Wyckoff-position orbit representative.\nWhen used as a parametric coordinate map, the matrix may be singular because special Wyckoff positions can constrain or identify parameters.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **matrix**: REQUIRED; Exact 3x3 matrix.\n      Matrix part of the affine transformation.\n      It MUST be represented as a list of three row lists, each containing three exact rational entries represented as strings.\n\n    - **vector**: REQUIRED; List of 3 Fractions (String).\n      Translation or origin-shift vector of the affine transformation in fractional coordinates.\n\n    - **xyz**: OPTIONAL; String.\n      Coordinate expression for the affine transformation in `x,y,z` notation when available.\n      It MUST express the same affine map as `matrix` and `vector`, using `x,y,z` for the input components.\n\n    - **det**: OPTIONAL; Integer.\n      Determinant of `matrix` when the generator emits it.\n\n    - **is\\_orthogonal**: OPTIONAL; Boolean.\n      Whether the linear part preserves the crystallographic metric family specified by the containing setting; this is not a test of the fractional matrix against the Cartesian identity metric."</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"matrix"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"list"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"dim_lattice"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"dim_lattice"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                                </span><span class="mi">3</span>
+<span class="w">                            </span><span class="p">]</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"array"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"null"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exact 3 by 3 matrix part of the affine transformation."</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"list"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"x-optimade-dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="nt">"names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                    </span><span class="s2">"dim_lattice"</span>
+<span class="w">                                </span><span class="p">],</span>
+<span class="w">                                </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                    </span><span class="mi">3</span>
+<span class="w">                                </span><span class="p">]</span>
+<span class="w">                            </span><span class="p">},</span>
+<span class="w">                            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"array"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"One row of the exact 3 by 3 matrix."</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/core/fraction"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fraction"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                    </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fraction_core"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fraction"</span>
+<span class="w">                                </span><span class="p">},</span>
+<span class="w">                                </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                    </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">"null"</span>
+<span class="w">                                </span><span class="p">],</span>
+<span class="w">                                </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A numerical representation formed as the quotient of two numbers represented as a string."</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                    </span><span class="s2">"2/3"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">"5/42"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">"10"</span><span class="p">,</span>
+<span class="w">                                    </span><span class="s2">"0"</span>
+<span class="w">                                </span><span class="p">],</span>
+<span class="w">                                </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span>
+<span class="w">                            </span><span class="p">}</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"vector"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"list"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-dimensions"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"names"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"dim_lattice"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"sizes"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="mi">3</span>
+<span class="w">                            </span><span class="p">]</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"array"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"null"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Exact fractional-coordinate vector part of the affine transformation."</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/core/fraction"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Fraction"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                                </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fraction_core"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                                </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"fraction"</span>
+<span class="w">                            </span><span class="p">},</span>
+<span class="w">                            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"null"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"A numerical representation formed as the quotient of two numbers represented as a string."</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"2/3"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"5/42"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"10"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"0"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span>
+<span class="w">                        </span><span class="p">}</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"xyz"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/symmetry/op_xyz"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Operation xyz"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-compatibility"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"https://schemas.optimade.org/defs/v1.2/properties/optimade/common/symmetry_operation_xyz"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"https://www.iucr.org/__data/iucr/cifdic_html/2/cif_sym.dic/Ispace_group_symop.operation_xyz.html"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"x-optimade-definition"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"kind"</span><span class="p">:</span><span class="w"> </span><span class="s2">"property"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"version"</span><span class="p">:</span><span class="w"> </span><span class="s2">"0.1.0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"format"</span><span class="p">:</span><span class="w"> </span><span class="s2">"1.3"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"name"</span><span class="p">:</span><span class="w"> </span><span class="s2">"op_xyz"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"label"</span><span class="p">:</span><span class="w"> </span><span class="s2">"op_xyz_symmetry"</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"string"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"null"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Coordinate operation expressed in the algebraic xyz form, also known as Jones' faithful representation (Bradley &amp; Cracknell, 1972: pp. 35-37; adapted for computer strings).\n\nThe following definition is adapted from (and meant to be compatible with) the IUCr symCIF version 1.0.1 dictionary definition of `_space_group_symop.operation_xyz` referenced to: International Tables for Crystallography (2002). Volume A, Space-group symmetry, edited by Th. Hahn, 5th. ed. (Kluwer Academic Publishers).\nIt is available at: https://www.iucr.org/__data/iucr/cifdic_html/2/cif_sym.dic/Ispace_group_symop.operation_xyz.html\n\nIf W is a matrix representation of the rotational part of the symmetry operation defined by the positions and signs of x, y and z, and w is a column of translations defined by the fractions, an equivalent position X' is generated from a given position X by the equation: X' = WX + w."</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-undef-pattern"</span><span class="p">:</span><span class="w"> </span><span class="s2">"^([-+]?[xyz]([-+][xyz])?([-+](1/2|[12]/3|[1-3]/4|[1-5]/6))?|[-+]?(1/2|[12]/3|[1-3]/4|[1-5]/6)([-+][xyz]([-+][xyz])?)?),([-+]?[xyz]([-+][xyz])?([-+](1/2|[12]/3|[1-3]/4|[1-5]/6))?|[-+]?(1/2|[12]/3|[1-3]/4|[1-5]/6)([-+][xyz]([-+][xyz])?)?),([-+]?[xyz]([-+][xyz])?([-+](1/2|[12]/3|[1-3]/4|[1-5]/6))?|[-+]?(1/2|[12]/3|[1-3]/4|[1-5]/6)([-+][xyz]([-+][xyz])?)?)$"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"-x,-y,z"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"x,1/2-y,1/2+z"</span>
+<span class="w">                        </span><span class="p">]</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"det"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"integer"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"null"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Determinant of the matrix part when emitted by the generator.\nThis optional integer annotation MUST equal the exact determinant of `matrix`; its absence does not imply determinant one.\nRational matrices can have noninteger determinants, in which case this integer annotation is omitted."</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="nt">"is_orthogonal"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"boolean"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"boolean"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"null"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Whether the matrix part is an isometry of the setting's metric, i.e. it preserves every metric tensor of the setting's crystal family expressed in this basis.\nFor a same-setting matrix `M` and metric tensor `g`, the criterion is `M^T g M = g` for every positive-definite metric in that family.\nThis is orthogonality with respect to the actual (generally non-Cartesian) lattice metric, not orthogonality of the matrix as a plain array: hexagonal sixfold rotations are isometries, whereas a cell-enlarging transform is not."</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">},</span>
+<span class="w">                </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"matrix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"-1"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"0"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"-1"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"0"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                                </span><span class="s2">"1"</span>
+<span class="w">                            </span><span class="p">]</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"vector"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="nt">"xyz"</span><span class="p">:</span><span class="w"> </span><span class="s2">"-x,-y,z"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"det"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"is_orthogonal"</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span>
+<span class="w">                    </span><span class="p">}</span>
+<span class="w">                </span><span class="p">]</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">}</span>
+<span class="w">    </span><span class="p">},</span>
+<span class="w">    </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">        </span><span class="p">[</span>
+<span class="w">            </span><span class="p">{</span>
+<span class="w">                </span><span class="nt">"setting_it_nc"</span><span class="p">:</span><span class="w"> </span><span class="s2">"68:1ba-c"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="s2">"C c c b:1"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"transform_convention"</span><span class="p">:</span><span class="w"> </span><span class="s2">"ita_origin_shift_and_axis_permutation"</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"affine_transformation"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                    </span><span class="nt">"matrix"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"1"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span>
+<span class="w">                        </span><span class="p">],</span>
+<span class="w">                        </span><span class="p">[</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                            </span><span class="s2">"-1"</span>
+<span class="w">                        </span><span class="p">]</span>
+<span class="w">                    </span><span class="p">],</span>
+<span class="w">                    </span><span class="nt">"vector"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                        </span><span class="s2">"3/4"</span><span class="p">,</span>
+<span class="w">                        </span><span class="s2">"0"</span><span class="p">,</span>
+<span class="w">                        </span><span class="s2">"1/4"</span>
+<span class="w">                    </span><span class="p">]</span>
+<span class="w">                </span><span class="p">}</span>
+<span class="w">            </span><span class="p">}</span>
+<span class="w">        </span><span class="p">]</span>
+<span class="w">    </span><span class="p">]</span>
+<span class="p">}</span>
+</code></pre></div>
+</body>
+</html>

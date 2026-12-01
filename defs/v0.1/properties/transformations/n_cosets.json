@@ -14,7 +14,7 @@
         "integer",
         "null"
     ],
-    "description": "Number of affine normalizer coset representatives stored for the setting.\n\nThis value MUST equal the length of the `affine_normalizer_cosets` list of the containing record.\n\nThe trivial space-group coset is excluded; the count is for the bounded, metric-filtered list and is not the cardinality of the full affine-normalizer quotient.",
+    "description": "Number of affine normalizer coset representatives stored for the setting.\n\nThis value MUST equal the length of the `affine_normalizer_cosets` list of the containing record.\nIt counts listed records, not cosets: a coset is listed once for each representative (metric witness) needed to list every metric family preserved by one of its elements, and its records share one `coset_id`.\nThe number of cosets is `n_distinct_cosets`, which is at most this value.\n\nThe trivial space-group coset is excluded; the count is for the bounded, metric-filtered list and is not the cardinality of the full affine-normalizer quotient.",
     "x-optimade-unit": "inapplicable",
     "examples": [
         63,

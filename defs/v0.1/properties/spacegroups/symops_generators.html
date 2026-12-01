@@ -95,12 +95,18 @@ overflow-wrap: break-word;
 <p><strong>ID: <a href="https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators"><code>https://schemas.httk.org/defs/v0.1/properties/spacegroups/symops_generators</code></a></strong><br>
 <strong>Definition name:</strong> <code>symops_generators</code></p>
 <p><strong>Property name:</strong> Symmetry operation generators<br>
-<strong>Description:</strong> Generator subset of the finite symmetry-operation list for a space-group setting.
+<strong>Description:</strong> Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.
 Composition of these operations, with translations reduced modulo integer cell translations, generates <code>symops</code>, including the centering translations.
-Integer cell translations are implicit generators of the infinite space group.
-The generator selects operations greedily; the list is not promised to have the smallest possible cardinality.
-Identity is omitted, so the P1 list is empty.<br>
+Integer cell translations are implicit generators of the infinite space group.<br>
 <strong>Type:</strong> list  </p>
+<p><strong>Requirements/Conventions</strong>:</p>
+<ul>
+<li>The list is a subset of <code>symops</code> that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of <code>symops</code> does; no listed generator can therefore be removed.</li>
+<li>Among the generating sets of that size, the one that comes first in the order of <code>symops</code> is listed, in that order.</li>
+<li>The identity is never a generator, so the P1 list is empty.</li>
+<li>The set is chosen from the full list <code>symops</code> and is not related to <code>symops_mod_centering</code>; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.</li>
+<li>The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.</li>
+</ul>
 <p>Each list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op</p>
 <p><strong>Examples:</strong></p>
 <ul>
@@ -126,7 +132,7 @@ Identity is omitted, so the P1 list is empty.<br>
 <span class="w">        </span><span class="s2">"array"</span><span class="p">,</span>
 <span class="w">        </span><span class="s2">"null"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Generator subset of the finite symmetry-operation list for a space-group setting.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\nThe generator selects operations greedily; the list is not promised to have the smallest possible cardinality.\nIdentity is omitted, so the P1 list is empty.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op"</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\n\n**Requirements/Conventions**:\n\n- The list is a subset of `symops` that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of `symops` does; no listed generator can therefore be removed.\n- Among the generating sets of that size, the one that comes first in the order of `symops` is listed, in that order.\n- The identity is never a generator, so the P1 list is empty.\n- The set is chosen from the full list `symops` and is not related to `symops_mod_centering`; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.\n- The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"$id"</span><span class="p">:</span><span class="w"> </span><span class="s2">"https://schemas.httk.org/defs/v0.1/properties/symmetry/op"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"title"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Operation"</span><span class="p">,</span>

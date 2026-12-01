@@ -95,14 +95,16 @@ overflow-wrap: break-word;
 <p><strong>ID: <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/n_coset_representatives"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/n_coset_representatives</code></a></strong><br>
 <strong>Definition name:</strong> <code>n_coset_representatives</code></p>
 <p><strong>Property name:</strong> Number of coset representatives<br>
-<strong>Description:</strong> Number of nontrivial coset representatives retained after deduplication modulo the space group.<br>
+<strong>Description:</strong> Number of nontrivial cosets, one representative each, found by the bounded candidate search before metric-compatibility filtering.<br>
 <strong>Type:</strong> integer  </p>
-<p>This count is taken before metric-compatibility filtering, so it MAY exceed the length of the stored <code>symops</code> list of the containing record.</p>
-<p>The pre-filter representative list itself is not stored in this record; the trivial space-group coset is already excluded.</p>
+<p>The cosets are those of the affine normalizer of the space group G modulo G and the continuous normalizer translations; the trivial coset (G itself) is excluded, and the pre-filter representative list itself is not stored.
+The same number is carried under the explicit name <code>n_coset_representatives_before_metric_filter</code>.</p>
+<p>It is at least the number of listed cosets (<code>n_distinct_cosets</code> of the containing record) and larger where the metric filter removed cosets, which happens only for triclinic and monoclinic groups.
+It is not comparable with the length of the stored <code>symops</code> list, which counts listed records: a listed coset can have several records (metric witnesses), so that length can exceed this count.</p>
 <p><strong>Examples:</strong></p>
 <ul>
-<li><code>47</code></li>
-<li><code>23</code></li>
+<li><code>7</code></li>
+<li><code>27839</code></li>
 </ul>
 <p><strong>Formats:</strong> [<a href="n_coset_representatives.json">JSON</a>] [<a href="n_coset_representatives.md">MD</a>]</p>
 <p><strong>JSON definition:</strong></p>
@@ -122,11 +124,11 @@ overflow-wrap: break-word;
 <span class="w">        </span><span class="s2">"integer"</span><span class="p">,</span>
 <span class="w">        </span><span class="s2">"null"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Number of nontrivial coset representatives retained after deduplication modulo the space group.\n\nThis count is taken before metric-compatibility filtering, so it MAY exceed the length of the stored `symops` list of the containing record.\n\nThe pre-filter representative list itself is not stored in this record; the trivial space-group coset is already excluded."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Number of nontrivial cosets, one representative each, found by the bounded candidate search before metric-compatibility filtering.\n\nThe cosets are those of the affine normalizer of the space group G modulo G and the continuous normalizer translations; the trivial coset (G itself) is excluded, and the pre-filter representative list itself is not stored.\nThe same number is carried under the explicit name `n_coset_representatives_before_metric_filter`.\n\nIt is at least the number of listed cosets (`n_distinct_cosets` of the containing record) and larger where the metric filter removed cosets, which happens only for triclinic and monoclinic groups.\nIt is not comparable with the length of the stored `symops` list, which counts listed records: a listed coset can have several records (metric witnesses), so that length can exceed this count."</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
-<span class="w">        </span><span class="mi">47</span><span class="p">,</span>
-<span class="w">        </span><span class="mi">23</span>
+<span class="w">        </span><span class="mi">7</span><span class="p">,</span>
+<span class="w">        </span><span class="mi">27839</span>
 <span class="w">    </span><span class="p">]</span>
 <span class="p">}</span>
 </code></pre></div>

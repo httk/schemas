@@ -6,12 +6,18 @@ This page documents an [OPTIMADE](https://www.optimade.org/) [Property Definitio
 **Definition name:** `symops_generators`
 
 **Property name:** Symmetry operation generators  
-**Description:** Generator subset of the finite symmetry-operation list for a space-group setting.
+**Description:** Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.
 Composition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.
-Integer cell translations are implicit generators of the infinite space group.
-The generator selects operations greedily; the list is not promised to have the smallest possible cardinality.
-Identity is omitted, so the P1 list is empty.  
+Integer cell translations are implicit generators of the infinite space group.  
 **Type:** list  
+
+**Requirements/Conventions**:
+
+- The list is a subset of `symops` that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of `symops` does; no listed generator can therefore be removed.
+- Among the generating sets of that size, the one that comes first in the order of `symops` is listed, in that order.
+- The identity is never a generator, so the P1 list is empty.
+- The set is chosen from the full list `symops` and is not related to `symops_mod_centering`; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.
+- The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.
 
 Each list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op
 
@@ -42,7 +48,7 @@ Each list member is an operation on the format defined by the property definitio
         "array",
         "null"
     ],
-    "description": "Generator subset of the finite symmetry-operation list for a space-group setting.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\nThe generator selects operations greedily; the list is not promised to have the smallest possible cardinality.\nIdentity is omitted, so the P1 list is empty.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
+    "description": "Minimum-size generating set of the space group, chosen from its finite symmetry-operation list.\nComposition of these operations, with translations reduced modulo integer cell translations, generates `symops`, including the centering translations.\nInteger cell translations are implicit generators of the infinite space group.\n\n**Requirements/Conventions**:\n\n- The list is a subset of `symops` that, together with the integer lattice translations (a, b, c), generates every operation of the group, and no smaller subset of `symops` does; no listed generator can therefore be removed.\n- Among the generating sets of that size, the one that comes first in the order of `symops` is listed, in that order.\n- The identity is never a generator, so the P1 list is empty.\n- The set is chosen from the full list `symops` and is not related to `symops_mod_centering`; where the group is centred, the centering translations are either listed as generators themselves or arise as products of the listed operations.\n- The choice is this dataset's own convention; it is not the generator list of the International Tables or of the Hall symbol.\n\nEach list member is an operation on the format defined by the property definition: https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
     "items": {
         "$id": "https://schemas.httk.org/defs/v0.1/properties/symmetry/op",
         "title": "Operation",

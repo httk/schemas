@@ -95,24 +95,29 @@ overflow-wrap: break-word;
 <p><strong>ID: <a href="https://schemas.httk.org/defs/v0.1/properties/transformations/maximal_subgroup_relations"><code>https://schemas.httk.org/defs/v0.1/properties/transformations/maximal_subgroup_relations</code></a></strong><br>
 <strong>Definition name:</strong> <code>maximal_subgroup_relations</code></p>
 <p><strong>Property name:</strong> Maximal subgroup relations<br>
-<strong>Description:</strong> Maximal non-isomorphic subgroup relations for International Tables space-group types.<br>
+<strong>Description:</strong> Maximal subgroup relations for International Tables space-group types, projected to subgroup type, index and kind.<br>
 <strong>Type:</strong> list  </p>
-<p>Each list item describes all known maximal non-isomorphic subgroup relations for one supergroup IT number.
+<p>Each list item lists the maximal subgroup relations of one supergroup IT number.
 The supergroup IT number is stored in <code>supergroup_it_number</code> rather than as a JSON dictionary key.</p>
 <p><strong>Requirements/Conventions</strong>:</p>
 <ul>
 <li>It MUST be a list of dictionaries.</li>
 <li>Each dictionary MUST contain <code>supergroup_it_number</code>, an International Tables space-group number.</li>
 <li>Each dictionary MUST contain <code>relations</code>, a list of subgroup-relation records for that supergroup.</li>
-<li>Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, and optional klassengleiche subtype.</li>
+<li>Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, klassengleiche subtype (null for <code>t</code>) and the number of conjugacy classes of such subgroups.</li>
+<li>There is one relation record per (subgroup type, <code>index</code>, <code>subgroup_type</code>, <code>k_subtype</code>) that occurs among the maximal subgroups of the supergroup.</li>
 </ul>
 <p>A maximal subgroup H of G is proper and admits no intermediate subgroup K with <code>H &lt; K &lt; G</code>.
-These records project the relation to space-group type, index, and t/k classification; they do not contain basis/origin transforms or enumerate inequivalent embeddings with the same type and index.
-Non-isomorphic means the parent and subgroup have different space-group types; same-type finite-index embeddings are covered separately by <code>isomorphic_subgroups</code>.
-Use a corresponding <code>baernighausen</code> transform and its splitting maps when coordinates are required.</p>
+The table lists all translationengleiche maximal subgroups and the klassengleiche ones of index 2, 3, 4, 5, 7 and 9, isomorphic subgroups (H of the same type as G) included; no maximal subgroup has index 6 or 8.
+Maximal isomorphic subgroups of higher prime index exist for every space group, form infinite series, and are outside the table.
+The subgroups are constructed explicitly (all maximal point-group subgroups, all maximal invariant sublattices with every choice of translation cosets) and every constructed subgroup is classified, so a relation within this scope is never omitted.
+One relation record stands for all maximal subgroups of that type, index and kind; <code>n_subgroup_conjugacy_classes</code> counts their conjugacy classes under G, and the <code>baernighausen</code> table of G holds one transform per class, with its basis/origin transformation and Wyckoff splitting.
+The isomorphic relations agree with the <code>is_maximal</code> records of <code>isomorphic_subgroups</code>: a type has a record with <code>is_maximal</code> true at an index exactly when its relations list it as its own klassengleiche subgroup of that index.
+The two tables count with different equivalences (conjugation by G here, conjugation by the Euclidean normalizer there), so the number of such <code>isomorphic_subgroups</code> records of an index is at most <code>n_subgroup_conjugacy_classes</code>.
+Maximal subgroups of the enantiomorphic type (P4₁ ⊃ P4₃) are listed here as a different subgroup type.</p>
 <p><strong>Examples:</strong></p>
 <ul>
-<li><code>[{"supergroup_it_number": 5, "relations": [{"subgroup_it_number": 1, "index": 2, "subgroup_type": "t"}, {"subgroup_it_number": 3, "index": 2, "subgroup_type": "k", "k_subtype": "loss_of_centering_translation"}]}]</code></li>
+<li><code>[{"supergroup_it_number": 62, "relations": [{"subgroup_it_number": 11, "index": 2, "subgroup_type": "t", "n_subgroup_conjugacy_classes": 1}, {"subgroup_it_number": 14, "index": 2, "subgroup_type": "t", "n_subgroup_conjugacy_classes": 2}, {"subgroup_it_number": 62, "index": 3, "subgroup_type": "k", "k_subtype": "enlarged_unit_cell", "n_subgroup_conjugacy_classes": 3}]}]</code></li>
 </ul>
 <p><strong>Formats:</strong> [<a href="maximal_subgroup_relations.json">JSON</a>] [<a href="maximal_subgroup_relations.md">MD</a>]</p>
 <p><strong>JSON definition:</strong></p>
@@ -133,7 +138,7 @@ Use a corresponding <code>baernighausen</code> transform and its splitting maps 
 <span class="w">        </span><span class="s2">"array"</span><span class="p">,</span>
 <span class="w">        </span><span class="s2">"null"</span>
 <span class="w">    </span><span class="p">],</span>
-<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Maximal non-isomorphic subgroup relations for International Tables space-group types.\n\nEach list item describes all known maximal non-isomorphic subgroup relations for one supergroup IT number.\nThe supergroup IT number is stored in `supergroup_it_number` rather than as a JSON dictionary key.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary MUST contain `supergroup_it_number`, an International Tables space-group number.\n- Each dictionary MUST contain `relations`, a list of subgroup-relation records for that supergroup.\n- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, and optional klassengleiche subtype.\n\nA maximal subgroup H of G is proper and admits no intermediate subgroup K with `H &lt; K &lt; G`.\nThese records project the relation to space-group type, index, and t/k classification; they do not contain basis/origin transforms or enumerate inequivalent embeddings with the same type and index.\nNon-isomorphic means the parent and subgroup have different space-group types; same-type finite-index embeddings are covered separately by `isomorphic_subgroups`.\nUse a corresponding `baernighausen` transform and its splitting maps when coordinates are required."</span><span class="p">,</span>
+<span class="w">    </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Maximal subgroup relations for International Tables space-group types, projected to subgroup type, index and kind.\n\nEach list item lists the maximal subgroup relations of one supergroup IT number.\nThe supergroup IT number is stored in `supergroup_it_number` rather than as a JSON dictionary key.\n\n**Requirements/Conventions**:\n\n- It MUST be a list of dictionaries.\n- Each dictionary MUST contain `supergroup_it_number`, an International Tables space-group number.\n- Each dictionary MUST contain `relations`, a list of subgroup-relation records for that supergroup.\n- Each relation record MUST include the subgroup IT number, subgroup index, subgroup type, klassengleiche subtype (null for `t`) and the number of conjugacy classes of such subgroups.\n- There is one relation record per (subgroup type, `index`, `subgroup_type`, `k_subtype`) that occurs among the maximal subgroups of the supergroup.\n\nA maximal subgroup H of G is proper and admits no intermediate subgroup K with `H &lt; K &lt; G`.\nThe table lists all translationengleiche maximal subgroups and the klassengleiche ones of index 2, 3, 4, 5, 7 and 9, isomorphic subgroups (H of the same type as G) included; no maximal subgroup has index 6 or 8.\nMaximal isomorphic subgroups of higher prime index exist for every space group, form infinite series, and are outside the table.\nThe subgroups are constructed explicitly (all maximal point-group subgroups, all maximal invariant sublattices with every choice of translation cosets) and every constructed subgroup is classified, so a relation within this scope is never omitted.\nOne relation record stands for all maximal subgroups of that type, index and kind; `n_subgroup_conjugacy_classes` counts their conjugacy classes under G, and the `baernighausen` table of G holds one transform per class, with its basis/origin transformation and Wyckoff splitting.\nThe isomorphic relations agree with the `is_maximal` records of `isomorphic_subgroups`: a type has a record with `is_maximal` true at an index exactly when its relations list it as its own klassengleiche subgroup of that index.\nThe two tables count with different equivalences (conjugation by G here, conjugation by the Euclidean normalizer there), so the number of such `isomorphic_subgroups` records of an index is at most `n_subgroup_conjugacy_classes`.\nMaximal subgroups of the enantiomorphic type (P4\u2081 \u2283 P4\u2083) are listed here as a different subgroup type."</span><span class="p">,</span>
 <span class="w">    </span><span class="nt">"items"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">        </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
 <span class="w">        </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
@@ -171,7 +176,8 @@ Use a corresponding <code>baernighausen</code> transform and its splitting maps 
 <span class="w">                    </span><span class="nt">"required"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                        </span><span class="s2">"subgroup_it_number"</span><span class="p">,</span>
 <span class="w">                        </span><span class="s2">"index"</span><span class="p">,</span>
-<span class="w">                        </span><span class="s2">"subgroup_type"</span>
+<span class="w">                        </span><span class="s2">"subgroup_type"</span><span class="p">,</span>
+<span class="w">                        </span><span class="s2">"n_subgroup_conjugacy_classes"</span>
 <span class="w">                    </span><span class="p">],</span>
 <span class="w">                    </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
@@ -206,6 +212,14 @@ Use a corresponding <code>baernighausen</code> transform and its splitting maps 
 <span class="w">                                </span><span class="s2">"null"</span>
 <span class="w">                            </span><span class="p">],</span>
 <span class="w">                            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Further classification for klassengleiche subgroup relations, when applicable."</span>
+<span class="w">                        </span><span class="p">},</span>
+<span class="w">                        </span><span class="nt">"n_subgroup_conjugacy_classes"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">                            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"integer"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">                            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                                </span><span class="s2">"integer"</span>
+<span class="w">                            </span><span class="p">],</span>
+<span class="w">                            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Number of conjugacy classes, under the supergroup G, of the maximal subgroups of G with this subgroup type, index and kind.\n\n**Requirements/Conventions**:\n\n- Two subgroups are in the same class exactly when one is the image of the other under an operation of G, lattice translations included; subgroups related only by an element of the affine normalizer of G that is not in G are counted as different classes.\n- The value is at least 1 and equals the number of `baernighausen` transforms of G for this subgroup type, index, `subgroup_type` and `k_subtype`, which carry the `conjugacy_class` values 1 to this number.\n\nExample: Pnma (No. 62) has two classes of index-2 translationengleiche subgroups of type P2\u2081/c (No. 14)."</span>
 <span class="w">                        </span><span class="p">}</span>
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="p">}</span>
@@ -215,18 +229,26 @@ Use a corresponding <code>baernighausen</code> transform and its splitting maps 
 <span class="w">    </span><span class="nt">"examples"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">        </span><span class="p">[</span>
 <span class="w">            </span><span class="p">{</span>
-<span class="w">                </span><span class="nt">"supergroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">5</span><span class="p">,</span>
+<span class="w">                </span><span class="nt">"supergroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">62</span><span class="p">,</span>
 <span class="w">                </span><span class="nt">"relations"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
 <span class="w">                    </span><span class="p">{</span>
-<span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">11</span><span class="p">,</span>
 <span class="w">                        </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">"subgroup_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"t"</span>
+<span class="w">                        </span><span class="nt">"subgroup_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"t"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"n_subgroup_conjugacy_classes"</span><span class="p">:</span><span class="w"> </span><span class="mi">1</span>
 <span class="w">                    </span><span class="p">},</span>
 <span class="w">                    </span><span class="p">{</span>
-<span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">14</span><span class="p">,</span>
 <span class="w">                        </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"subgroup_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"t"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"n_subgroup_conjugacy_classes"</span><span class="p">:</span><span class="w"> </span><span class="mi">2</span>
+<span class="w">                    </span><span class="p">},</span>
+<span class="w">                    </span><span class="p">{</span>
+<span class="w">                        </span><span class="nt">"subgroup_it_number"</span><span class="p">:</span><span class="w"> </span><span class="mi">62</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"index"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span>
 <span class="w">                        </span><span class="nt">"subgroup_type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"k"</span><span class="p">,</span>
-<span class="w">                        </span><span class="nt">"k_subtype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"loss_of_centering_translation"</span>
+<span class="w">                        </span><span class="nt">"k_subtype"</span><span class="p">:</span><span class="w"> </span><span class="s2">"enlarged_unit_cell"</span><span class="p">,</span>
+<span class="w">                        </span><span class="nt">"n_subgroup_conjugacy_classes"</span><span class="p">:</span><span class="w"> </span><span class="mi">3</span>
 <span class="w">                    </span><span class="p">}</span>
 <span class="w">                </span><span class="p">]</span>
 <span class="w">            </span><span class="p">}</span>
