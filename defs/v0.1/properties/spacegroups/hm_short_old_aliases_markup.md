@@ -1,21 +1,43 @@
+# Short Hermann-Mauguin symbols in old notation of the alias labels, markups (property)
+
+This page documents an [OPTIMADE](https://www.optimade.org/) [Property Definition](https://schemas.optimade.org/#definitions). See [https://schemas.optimade.org/](https://schemas.optimade.org/) for more information.
+
+**ID: [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup.md)**  
+**Definition name:** `hm_short_old_aliases_markup`
+
+**Property name:** Short Hermann-Mauguin symbols in old notation of the alias labels, markups  
+**Description:** Display-oriented renderings corresponding element-by-element to the older short Hermann-Mauguin symbols of the alias labels in `hm_short_old_aliases`.  
+**Type:** list  
+
+The plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.
+
+**Examples:**
+
+
+
+**Formats:** [[JSON](hm_short_old_aliases_markup.json)] [[MD](hm_short_old_aliases_markup.md)]
+
+**JSON definition:**
+
+``` json
 {
-    "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup",
+    "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup",
     "$schema": "https://schemas.optimade.org/meta/v1.3/optimade/property_definition.json",
-    "title": "Extended Hermann-Mauguin alias markups",
+    "title": "Short Hermann-Mauguin symbols in old notation of the alias labels, markups",
     "x-optimade-type": "list",
     "x-optimade-definition": {
         "kind": "property",
         "version": "0.1.0",
         "format": "1.3",
-        "name": "hm_extended_aliases_markup",
-        "label": "hm_extended_aliases_markup_spacegroups"
+        "name": "hm_short_old_aliases_markup",
+        "label": "hm_short_old_aliases_markup_spacegroups"
     },
     "x-optimade-unit": "inapplicable",
     "type": [
         "array",
         "null"
     ],
-    "description": "Display-oriented renderings corresponding element-by-element to the alternate extended Hermann-Mauguin symbols in `hm_extended_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.",
+    "description": "Display-oriented renderings corresponding element-by-element to the older short Hermann-Mauguin symbols of the alias labels in `hm_short_old_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.",
     "items": {
         "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
         "title": "String markups",
@@ -69,14 +91,6 @@
                 "unicode": "P2\u2081/c"
             }
         ]
-    },
-    "examples": [
-        [
-            {
-                "html": "<i>P</i> 1",
-                "latex": "\\mathrm{P} 1",
-                "unicode": "P 1"
-            }
-        ]
-    ]
+    }
 }
+```

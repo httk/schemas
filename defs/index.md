@@ -692,33 +692,29 @@
                 
                 The setting-specific extended Hermann-Mauguin symbol for the space-group setting.
 
-            * **[Extended Hermann-Mauguin symbol aliases](v0.1/properties/spacegroups/hm_extended_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases.md)
-                
-                Alternate ASCII forms of `hm_extended` that are accepted for the same generated setting.
-
-            * **[Extended Hermann-Mauguin alias markups](v0.1/properties/spacegroups/hm_extended_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup.md)
-                
-                Display-oriented renderings corresponding element-by-element to the alternate extended Hermann-Mauguin symbols in `hm_extended_aliases`.
-
             * **[Extended Hermann-Mauguin symbol markups](v0.1/properties/spacegroups/hm_extended_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_markup.md)
                 
                 Display-oriented renderings of the extended Hermann-Mauguin symbol in `hm_extended`.
 
             * **[Extended Hermann-Mauguin symbol in old notation](v0.1/properties/spacegroups/hm_extended_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old.md)
                 
-                The older extended Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+                The older extended Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
+
+            * **[Extended Hermann-Mauguin symbols in old notation of the alias labels](v0.1/properties/spacegroups/hm_extended_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases.md)
+                
+                The older extended Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+            * **[Extended Hermann-Mauguin symbols in old notation of the alias labels, markups](v0.1/properties/spacegroups/hm_extended_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases_markup.md)
+                
+                Display-oriented renderings corresponding element-by-element to the older extended Hermann-Mauguin symbols of the alias labels in `hm_extended_old_aliases`.
+
+            * **[Extended Hermann-Mauguin symbol in old notation, markups](v0.1/properties/spacegroups/hm_extended_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_markup.md)
+                
+                Display-oriented renderings of the older extended Hermann-Mauguin symbol in `hm_extended_old`.
 
             * **[Full Hermann-Mauguin symbol](v0.1/properties/spacegroups/hm_full.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full.md)
                 
                 The setting-specific full Hermann-Mauguin symbol for the space-group setting.
-
-            * **[Full Hermann-Mauguin symbol aliases](v0.1/properties/spacegroups/hm_full_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases.md)
-                
-                Alternate ASCII forms of `hm_full` that are accepted for the same generated setting.
-
-            * **[Full Hermann-Mauguin alias markups](v0.1/properties/spacegroups/hm_full_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases_markup.md)
-                
-                Display-oriented renderings corresponding element-by-element to the alternate full Hermann-Mauguin symbols in `hm_full_aliases`.
 
             * **[Full Hermann-Mauguin symbol markups](v0.1/properties/spacegroups/hm_full_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_markup.md)
                 
@@ -726,7 +722,19 @@
 
             * **[Full Hermann-Mauguin symbol in old notation](v0.1/properties/spacegroups/hm_full_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old.md)
                 
-                The older full Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+                The older full Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
+
+            * **[Full Hermann-Mauguin symbols in old notation of the alias labels](v0.1/properties/spacegroups/hm_full_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases.md)
+                
+                The older full Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+            * **[Full Hermann-Mauguin symbols in old notation of the alias labels, markups](v0.1/properties/spacegroups/hm_full_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases_markup.md)
+                
+                Display-oriented renderings corresponding element-by-element to the older full Hermann-Mauguin symbols of the alias labels in `hm_full_old_aliases`.
+
+            * **[Full Hermann-Mauguin symbol in old notation, markups](v0.1/properties/spacegroups/hm_full_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_markup.md)
+                
+                Display-oriented renderings of the older full Hermann-Mauguin symbol in `hm_full_old`.
 
             * **[Standard full Hermann-Mauguin symbol](v0.1/properties/spacegroups/hm_full_std.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_std`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_std.md)
                 
@@ -740,21 +748,25 @@
                 
                 The setting-specific short Hermann-Mauguin symbol for the space-group setting.
 
-            * **[Short Hermann-Mauguin symbol aliases](v0.1/properties/spacegroups/hm_short_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases.md)
-                
-                Alternate ASCII forms of `hm_short` that are accepted for the same generated setting.
-
-            * **[Short Hermann-Mauguin alias markups](v0.1/properties/spacegroups/hm_short_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases_markup.md)
-                
-                Display-oriented renderings corresponding element-by-element to the alternate short Hermann-Mauguin symbols in `hm_short_aliases`.
-
             * **[Short Hermann-Mauguin symbol markups](v0.1/properties/spacegroups/hm_short_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_markup.md)
                 
                 Display-oriented renderings of the setting-specific short Hermann-Mauguin symbol in `hm_short`.
 
             * **[Short Hermann-Mauguin symbol in old notation](v0.1/properties/spacegroups/hm_short_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old.md)
                 
-                The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+                The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
+
+            * **[Short Hermann-Mauguin symbols in old notation of the alias labels](v0.1/properties/spacegroups/hm_short_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases.md)
+                
+                The older short Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+            * **[Short Hermann-Mauguin symbols in old notation of the alias labels, markups](v0.1/properties/spacegroups/hm_short_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup.md)
+                
+                Display-oriented renderings corresponding element-by-element to the older short Hermann-Mauguin symbols of the alias labels in `hm_short_old_aliases`.
+
+            * **[Short Hermann-Mauguin symbol in old notation, markups](v0.1/properties/spacegroups/hm_short_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_markup.md)
+                
+                Display-oriented renderings of the older short Hermann-Mauguin symbol in `hm_short_old`.
 
             * **[Standard short Hermann-Mauguin symbol](v0.1/properties/spacegroups/hm_short_std.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_std`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_std.md)
                 

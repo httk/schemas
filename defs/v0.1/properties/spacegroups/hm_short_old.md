@@ -6,7 +6,7 @@ This page documents an [OPTIMADE](https://www.optimade.org/) [Property Definitio
 **Definition name:** `hm_short_old`
 
 **Property name:** Short Hermann-Mauguin symbol in old notation  
-**Description:** The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.  
+**Description:** The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.  
 **Type:** string  
 
 Hermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.
@@ -16,7 +16,8 @@ The `*_std` fields describe the IT-standard setting for the space-group type and
 **Requirements/Conventions**:
 
 - The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.
-- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.
+- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).
+- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_short_old_aliases`.
 
 **Examples:**
 
@@ -44,7 +45,7 @@ The `*_std` fields describe the IT-standard setting for the space-group type and
         "string",
         "null"
     ],
-    "description": "The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+    "description": "The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_short_old_aliases`.",
     "x-optimade-unit": "inapplicable",
     "examples": [
         "A b m 2",

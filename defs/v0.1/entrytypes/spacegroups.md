@@ -392,19 +392,8 @@ This entrytype defines the following properties:
     Unlike the short and full symbols, extended symbols are defined per setting only, so no `hm_extended_std` standard-symbol counterpart exists.
 
 
-* **[Extended Hermann-Mauguin symbol aliases (hm_extended_aliases)](../properties/spacegroups/hm_extended_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases.md)  
-  Alternate ASCII forms of `hm_extended` that are accepted for the same generated setting.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The preferred symbol is stored in `hm_extended`.
-
-
 * **[Extended Hermann-Mauguin symbol in old notation (hm_extended_old)](../properties/spacegroups/hm_extended_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old.md)  
-  The older extended Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+  The older extended Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
 
     **Requirements/Conventions:**  
 
@@ -417,7 +406,46 @@ This entrytype defines the following properties:
     
     - The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.
     - The extended symbol MAY contain multiple lines; line breaks and spacing encode the alignment used in International Tables extended symbols.
-    - Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.
+    - Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).
+    - The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_extended_old_aliases`.
+
+
+* **[Extended Hermann-Mauguin symbol in old notation, markups (hm_extended_old_markup)](../properties/spacegroups/hm_extended_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_markup.md)  
+  Display-oriented renderings of the older extended Hermann-Mauguin symbol in `hm_extended_old`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.
+
+
+* **[Extended Hermann-Mauguin symbols in old notation of the alias labels (hm_extended_old_aliases)](../properties/spacegroups/hm_extended_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases.md)  
+  The older extended Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_extended_old` symbol of the setting under the i-th alias label.
+    
+    **Requirements/Conventions**:
+    
+    - The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.
+    - The entries follow the conventions of `hm_extended_old`.
+
+
+* **[Extended Hermann-Mauguin symbols in old notation of the alias labels, markups (hm_extended_old_aliases_markup)](../properties/spacegroups/hm_extended_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases_markup.md)  
+  Display-oriented renderings corresponding element-by-element to the older extended Hermann-Mauguin symbols of the alias labels in `hm_extended_old_aliases`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.
 
 
 * **[Full Hermann-Mauguin symbol (hm_full)](../properties/spacegroups/hm_full.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full.md)  
@@ -431,19 +459,8 @@ This entrytype defines the following properties:
     The full symbol expands the short Hermann-Mauguin notation to include the symmetry entries for all relevant crystallographic directions in the setting represented by the containing Hall record.
 
 
-* **[Full Hermann-Mauguin symbol aliases (hm_full_aliases)](../properties/spacegroups/hm_full_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases.md)  
-  Alternate ASCII forms of `hm_full` that are accepted for the same generated setting.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The preferred symbol is stored in `hm_full`.
-
-
 * **[Full Hermann-Mauguin symbol in old notation (hm_full_old)](../properties/spacegroups/hm_full_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old.md)  
-  The older full Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+  The older full Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
 
     **Requirements/Conventions:**  
 
@@ -455,7 +472,46 @@ This entrytype defines the following properties:
     **Requirements/Conventions**:
     
     - The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.
-    - Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.
+    - Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).
+    - The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_full_old_aliases`.
+
+
+* **[Full Hermann-Mauguin symbol in old notation, markups (hm_full_old_markup)](../properties/spacegroups/hm_full_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_markup.md)  
+  Display-oriented renderings of the older full Hermann-Mauguin symbol in `hm_full_old`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.
+
+
+* **[Full Hermann-Mauguin symbols in old notation of the alias labels (hm_full_old_aliases)](../properties/spacegroups/hm_full_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases.md)  
+  The older full Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_full_old` symbol of the setting under the i-th alias label.
+    
+    **Requirements/Conventions**:
+    
+    - The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.
+    - The entries follow the conventions of `hm_full_old`.
+
+
+* **[Full Hermann-Mauguin symbols in old notation of the alias labels, markups (hm_full_old_aliases_markup)](../properties/spacegroups/hm_full_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases_markup.md)  
+  Display-oriented renderings corresponding element-by-element to the older full Hermann-Mauguin symbols of the alias labels in `hm_full_old_aliases`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.
 
 
 * **[Standard full Hermann-Mauguin symbol (hm_full_std)](../properties/spacegroups/hm_full_std.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_std`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_std.md)  
@@ -486,19 +542,8 @@ This entrytype defines the following properties:
     It is compatible with OPTIMADE's `space_group_symbol_hermann_mauguin`.
 
 
-* **[Short Hermann-Mauguin symbol aliases (hm_short_aliases)](../properties/spacegroups/hm_short_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases.md)  
-  Alternate ASCII forms of `hm_short` that are accepted for the same generated setting.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The preferred symbol is stored in `hm_short`.
-
-
 * **[Short Hermann-Mauguin symbol in old notation (hm_short_old)](../properties/spacegroups/hm_short_old.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old.md)  
-  The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.
+  The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.
 
     **Requirements/Conventions:**  
 
@@ -512,7 +557,46 @@ This entrytype defines the following properties:
     **Requirements/Conventions**:
     
     - The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.
-    - Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.
+    - Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).
+    - The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_short_old_aliases`.
+
+
+* **[Short Hermann-Mauguin symbol in old notation, markups (hm_short_old_markup)](../properties/spacegroups/hm_short_old_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_markup.md)  
+  Display-oriented renderings of the older short Hermann-Mauguin symbol in `hm_short_old`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.
+
+
+* **[Short Hermann-Mauguin symbols in old notation of the alias labels (hm_short_old_aliases)](../properties/spacegroups/hm_short_old_aliases.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases.md)  
+  The older short Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_short_old` symbol of the setting under the i-th alias label.
+    
+    **Requirements/Conventions**:
+    
+    - The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.
+    - The entries follow the conventions of `hm_short_old`.
+
+
+* **[Short Hermann-Mauguin symbols in old notation of the alias labels, markups (hm_short_old_aliases_markup)](../properties/spacegroups/hm_short_old_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup.md)  
+  Display-oriented renderings corresponding element-by-element to the older short Hermann-Mauguin symbols of the alias labels in `hm_short_old_aliases`.
+
+    **Requirements/Conventions:**  
+
+    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
+    - **Query:** Support for queries on this property is OPTIONAL.
+    - **Response:** MAY be included by default in the response.
+    The plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.
 
 
 * **[Standard short Hermann-Mauguin symbol (hm_short_std)](../properties/spacegroups/hm_short_std.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_std`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_std.md)  
@@ -1056,39 +1140,6 @@ Integer cell translations are implicit generators of the infinite space group.
     - **Query:** Support for queries on this property is OPTIONAL.
     - **Response:** MAY be included by default in the response.
     The plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.
-
-
-* **[Short Hermann-Mauguin alias markups (hm_short_aliases_markup)](../properties/spacegroups/hm_short_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases_markup.md)  
-  Display-oriented renderings corresponding element-by-element to the alternate short Hermann-Mauguin symbols in `hm_short_aliases`.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.
-
-
-* **[Full Hermann-Mauguin alias markups (hm_full_aliases_markup)](../properties/spacegroups/hm_full_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases_markup.md)  
-  Display-oriented renderings corresponding element-by-element to the alternate full Hermann-Mauguin symbols in `hm_full_aliases`.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.
-
-
-* **[Extended Hermann-Mauguin alias markups (hm_extended_aliases_markup)](../properties/spacegroups/hm_extended_aliases_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup.md)  
-  Display-oriented renderings corresponding element-by-element to the alternate extended Hermann-Mauguin symbols in `hm_extended_aliases`.
-
-    **Requirements/Conventions:**  
-
-    - **Support:** OPTIONAL support in implementations, i.e., MAY be `null`.
-    - **Query:** Support for queries on this property is OPTIONAL.
-    - **Response:** MAY be included by default in the response.
-    The plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.
 
 
 * **[Schoenflies symbol markups (schoenflies_markup)](../properties/spacegroups/schoenflies_markup.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/schoenflies_markup`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/schoenflies_markup.md)  
@@ -2665,47 +2716,6 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "C 1 2 1\n  21"
             ]
         },
-        "hm_extended_aliases": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Extended Hermann-Mauguin symbol aliases",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_extended_aliases",
-                "label": "hm_extended_aliases_spacegroups"
-            },
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Alternate ASCII forms of `hm_extended` that are accepted for the same generated setting.\n\nThe preferred symbol is stored in `hm_extended`.",
-            "x-optimade-unit": "inapplicable",
-            "examples": [
-                [
-                    "A b m 2\n c c 21"
-                ],
-                [
-                    "B m a 2\n c c 21"
-                ]
-            ],
-            "items": {
-                "x-optimade-type": "string",
-                "type": [
-                    "string",
-                    "null"
-                ],
-                "description": "One alternate symbol string.",
-                "x-optimade-unit": "inapplicable"
-            }
-        },
         "hm_extended_old": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old",
             "x-optimade-requirements": {
@@ -2727,12 +2737,188 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "string",
                 "null"
             ],
-            "description": "The older extended Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- The extended symbol MAY contain multiple lines; line breaks and spacing encode the alignment used in International Tables extended symbols.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+            "description": "The older extended Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- The extended symbol MAY contain multiple lines; line breaks and spacing encode the alignment used in International Tables extended symbols.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_extended_old_aliases`.",
             "x-optimade-unit": "inapplicable",
             "examples": [
                 "A b m 2\n c c 21",
                 "C 2 m b\n 21 a a"
             ]
+        },
+        "hm_extended_old_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Extended Hermann-Mauguin symbol in old notation, markups",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_extended_old_markup",
+                "label": "hm_extended_old_markup_spacegroups"
+            },
+            "description": "Display-oriented renderings of the older extended Hermann-Mauguin symbol in `hm_extended_old`.\n\nThe plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.",
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "html": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "HTML rendering of the sibling string."
+                },
+                "latex": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "LaTeX rendering of the sibling string."
+                },
+                "unicode": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Unicode rendering of the sibling string."
+                }
+            },
+            "examples": [
+                {
+                    "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                    "latex": "\\mathit{P}\\,2_{1}/c",
+                    "unicode": "P2\u2081/c"
+                }
+            ]
+        },
+        "hm_extended_old_aliases": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Extended Hermann-Mauguin symbols in old notation of the alias labels",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_extended_old_aliases",
+                "label": "hm_extended_old_aliases_spacegroups"
+            },
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "The older extended Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.\n\nThe list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_extended_old` symbol of the setting under the i-th alias label.\n\n**Requirements/Conventions**:\n\n- The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.\n- The entries follow the conventions of `hm_extended_old`.",
+            "x-optimade-unit": "inapplicable",
+            "items": {
+                "x-optimade-type": "string",
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The older extended symbol of one alias label.",
+                "x-optimade-unit": "inapplicable"
+            },
+            "examples": [
+                [
+                    "C c c b\n n n a"
+                ]
+            ]
+        },
+        "hm_extended_old_aliases_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_old_aliases_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Extended Hermann-Mauguin symbols in old notation of the alias labels, markups",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_extended_old_aliases_markup",
+                "label": "hm_extended_old_aliases_markup_spacegroups"
+            },
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "Display-oriented renderings corresponding element-by-element to the older extended Hermann-Mauguin symbols of the alias labels in `hm_extended_old_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.",
+            "items": {
+                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
+                "title": "String markups",
+                "x-optimade-type": "dictionary",
+                "x-optimade-definition": {
+                    "kind": "property",
+                    "version": "0.1.0",
+                    "format": "1.3",
+                    "name": "string_markups",
+                    "label": "string_markups_core"
+                },
+                "x-optimade-unit": "inapplicable",
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
+                "properties": {
+                    "html": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "HTML rendering of the sibling string."
+                    },
+                    "latex": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "LaTeX rendering of the sibling string."
+                    },
+                    "unicode": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Unicode rendering of the sibling string."
+                    }
+                },
+                "examples": [
+                    {
+                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                        "latex": "\\mathit{P}\\,2_{1}/c",
+                        "unicode": "P2\u2081/c"
+                    }
+                ]
+            }
         },
         "hm_full": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full",
@@ -2765,47 +2951,6 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "C 1 2 1"
             ]
         },
-        "hm_full_aliases": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Full Hermann-Mauguin symbol aliases",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_full_aliases",
-                "label": "hm_full_aliases_spacegroups"
-            },
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Alternate ASCII forms of `hm_full` that are accepted for the same generated setting.\n\nThe preferred symbol is stored in `hm_full`.",
-            "x-optimade-unit": "inapplicable",
-            "examples": [
-                [
-                    "F 23"
-                ],
-                [
-                    "I 23"
-                ]
-            ],
-            "items": {
-                "x-optimade-type": "string",
-                "type": [
-                    "string",
-                    "null"
-                ],
-                "description": "One alternate symbol string.",
-                "x-optimade-unit": "inapplicable"
-            }
-        },
         "hm_full_old": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old",
             "x-optimade-requirements": {
@@ -2827,12 +2972,191 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "string",
                 "null"
             ],
-            "description": "The older full Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+            "description": "The older full Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_full_old_aliases`.",
             "x-optimade-unit": "inapplicable",
             "examples": [
                 "A b m 2",
                 "C 2 m b"
             ]
+        },
+        "hm_full_old_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Full Hermann-Mauguin symbol in old notation, markups",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_full_old_markup",
+                "label": "hm_full_old_markup_spacegroups"
+            },
+            "description": "Display-oriented renderings of the older full Hermann-Mauguin symbol in `hm_full_old`.\n\nThe plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.",
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "html": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "HTML rendering of the sibling string."
+                },
+                "latex": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "LaTeX rendering of the sibling string."
+                },
+                "unicode": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Unicode rendering of the sibling string."
+                }
+            },
+            "examples": [
+                {
+                    "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                    "latex": "\\mathit{P}\\,2_{1}/c",
+                    "unicode": "P2\u2081/c"
+                }
+            ]
+        },
+        "hm_full_old_aliases": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Full Hermann-Mauguin symbols in old notation of the alias labels",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_full_old_aliases",
+                "label": "hm_full_old_aliases_spacegroups"
+            },
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "The older full Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.\n\nThe list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_full_old` symbol of the setting under the i-th alias label.\n\n**Requirements/Conventions**:\n\n- The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.\n- The entries follow the conventions of `hm_full_old`.",
+            "x-optimade-unit": "inapplicable",
+            "items": {
+                "x-optimade-type": "string",
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The older full symbol of one alias label.",
+                "x-optimade-unit": "inapplicable"
+            },
+            "examples": [
+                [
+                    "C 2/c 2/c 2/b"
+                ],
+                [
+                    "B 2/b 2/a 2/b"
+                ]
+            ]
+        },
+        "hm_full_old_aliases_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_old_aliases_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Full Hermann-Mauguin symbols in old notation of the alias labels, markups",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_full_old_aliases_markup",
+                "label": "hm_full_old_aliases_markup_spacegroups"
+            },
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "Display-oriented renderings corresponding element-by-element to the older full Hermann-Mauguin symbols of the alias labels in `hm_full_old_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.",
+            "items": {
+                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
+                "title": "String markups",
+                "x-optimade-type": "dictionary",
+                "x-optimade-definition": {
+                    "kind": "property",
+                    "version": "0.1.0",
+                    "format": "1.3",
+                    "name": "string_markups",
+                    "label": "string_markups_core"
+                },
+                "x-optimade-unit": "inapplicable",
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
+                "properties": {
+                    "html": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "HTML rendering of the sibling string."
+                    },
+                    "latex": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "LaTeX rendering of the sibling string."
+                    },
+                    "unicode": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Unicode rendering of the sibling string."
+                    }
+                },
+                "examples": [
+                    {
+                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                        "latex": "\\mathit{P}\\,2_{1}/c",
+                        "unicode": "P2\u2081/c"
+                    }
+                ]
+            }
         },
         "hm_full_std": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_std",
@@ -2893,49 +3217,6 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "C 2"
             ]
         },
-        "hm_short_aliases": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Short Hermann-Mauguin symbol aliases",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_short_aliases",
-                "label": "hm_short_aliases_spacegroups"
-            },
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Alternate ASCII forms of `hm_short` that are accepted for the same generated setting.\n\nThe preferred symbol is stored in `hm_short`.",
-            "x-optimade-unit": "inapplicable",
-            "examples": [
-                [
-                    "C c c a",
-                    "C c c b"
-                ],
-                [
-                    "A b a a",
-                    "A c a a"
-                ]
-            ],
-            "items": {
-                "x-optimade-type": "string",
-                "type": [
-                    "string",
-                    "null"
-                ],
-                "description": "One alternate symbol string.",
-                "x-optimade-unit": "inapplicable"
-            }
-        },
         "hm_short_old": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old",
             "x-optimade-requirements": {
@@ -2957,12 +3238,191 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                 "string",
                 "null"
             ],
-            "description": "The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+            "description": "The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_short_old_aliases`.",
             "x-optimade-unit": "inapplicable",
             "examples": [
                 "A b m 2",
                 "C 2 m b"
             ]
+        },
+        "hm_short_old_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Short Hermann-Mauguin symbol in old notation, markups",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_short_old_markup",
+                "label": "hm_short_old_markup_spacegroups"
+            },
+            "description": "Display-oriented renderings of the older short Hermann-Mauguin symbol in `hm_short_old`.\n\nThe plain string value is stored in the corresponding unsuffixed property; this object only provides alternate markup forms for display.",
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object",
+                "null"
+            ],
+            "properties": {
+                "html": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "HTML rendering of the sibling string."
+                },
+                "latex": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "LaTeX rendering of the sibling string."
+                },
+                "unicode": {
+                    "x-optimade-type": "string",
+                    "x-optimade-unit": "inapplicable",
+                    "type": [
+                        "string",
+                        "null"
+                    ],
+                    "description": "Unicode rendering of the sibling string."
+                }
+            },
+            "examples": [
+                {
+                    "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                    "latex": "\\mathit{P}\\,2_{1}/c",
+                    "unicode": "P2\u2081/c"
+                }
+            ]
+        },
+        "hm_short_old_aliases": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Short Hermann-Mauguin symbols in old notation of the alias labels",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_short_old_aliases",
+                "label": "hm_short_old_aliases_spacegroups"
+            },
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "The older short Hermann-Mauguin symbols, from before the `e`-glide notation, of the alias labels of a setting.\n\nThe list is parallel to `hm_entry_aliases`: its i-th entry is the `hm_short_old` symbol of the setting under the i-th alias label.\n\n**Requirements/Conventions**:\n\n- The field is present only where `hm_entry_aliases` is present and the setting has an older symbol (the three space group 68 origin-choice-1 settings with two labels), and then it has one entry per alias label.\n- The entries follow the conventions of `hm_short_old`.",
+            "x-optimade-unit": "inapplicable",
+            "items": {
+                "x-optimade-type": "string",
+                "type": [
+                    "string",
+                    "null"
+                ],
+                "description": "The older short symbol of one alias label.",
+                "x-optimade-unit": "inapplicable"
+            },
+            "examples": [
+                [
+                    "C c c b"
+                ],
+                [
+                    "B b a b"
+                ]
+            ]
+        },
+        "hm_short_old_aliases_markup": {
+            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_old_aliases_markup",
+            "x-optimade-requirements": {
+                "support": "may",
+                "sortable": false,
+                "query-support": "none",
+                "response-level": "may"
+            },
+            "title": "Short Hermann-Mauguin symbols in old notation of the alias labels, markups",
+            "x-optimade-type": "list",
+            "x-optimade-definition": {
+                "kind": "property",
+                "version": "0.1.0",
+                "format": "1.3",
+                "name": "hm_short_old_aliases_markup",
+                "label": "hm_short_old_aliases_markup_spacegroups"
+            },
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "array",
+                "null"
+            ],
+            "description": "Display-oriented renderings corresponding element-by-element to the older short Hermann-Mauguin symbols of the alias labels in `hm_short_old_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed list; this list only provides alternate markup forms for display.",
+            "items": {
+                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
+                "title": "String markups",
+                "x-optimade-type": "dictionary",
+                "x-optimade-definition": {
+                    "kind": "property",
+                    "version": "0.1.0",
+                    "format": "1.3",
+                    "name": "string_markups",
+                    "label": "string_markups_core"
+                },
+                "x-optimade-unit": "inapplicable",
+                "type": [
+                    "object",
+                    "null"
+                ],
+                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
+                "properties": {
+                    "html": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "HTML rendering of the sibling string."
+                    },
+                    "latex": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "LaTeX rendering of the sibling string."
+                    },
+                    "unicode": {
+                        "x-optimade-type": "string",
+                        "x-optimade-unit": "inapplicable",
+                        "type": [
+                            "string",
+                            "null"
+                        ],
+                        "description": "Unicode rendering of the sibling string."
+                    }
+                },
+                "examples": [
+                    {
+                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
+                        "latex": "\\mathit{P}\\,2_{1}/c",
+                        "unicode": "P2\u2081/c"
+                    }
+                ]
+            }
         },
         "hm_short_std": {
             "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_std",
@@ -4223,7 +4683,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                             "string",
                             "null"
                         ],
-                        "description": "The older extended Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- The extended symbol MAY contain multiple lines; line breaks and spacing encode the alignment used in International Tables extended symbols.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+                        "description": "The older extended Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- The extended symbol MAY contain multiple lines; line breaks and spacing encode the alignment used in International Tables extended symbols.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_extended_old_aliases`.",
                         "x-optimade-unit": "inapplicable",
                         "examples": [
                             "A b m 2\n c c 21",
@@ -4245,7 +4705,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                             "string",
                             "null"
                         ],
-                        "description": "The older short Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+                        "description": "The older short Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols.\nThe setting-specific fields describe the concrete Hall/International Tables setting of the current record.\nThe `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_short_old_aliases`.",
                         "x-optimade-unit": "inapplicable",
                         "examples": [
                             "A b m 2",
@@ -4267,7 +4727,7 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                             "string",
                             "null"
                         ],
-                        "description": "The older full Hermann-Mauguin symbol retained as an alias for symbols superseded by newer `e`-glide notation.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only where an older International Tables form is retained for comparison or aliasing.",
+                        "description": "The older full Hermann-Mauguin symbol of the record's `hm_entry`, from before the `e`-glide notation of the International Tables (2002) replaced it.\n\nHermann-Mauguin symbols describe crystallographic space groups using lattice-centering symbols and symmetry-element symbols. The setting-specific fields describe the concrete Hall/International Tables setting of the current record. The `*_std` fields describe the IT-standard setting for the space-group type and can therefore be identical across multiple settings with the same IT number.\n\n**Requirements/Conventions**:\n\n- The plain string form uses spaces between symbol parts where this is needed for unambiguous parsing.\n- Older-symbol fields are present only on the settings of the space-group types whose symbols the `e`-glide notation changed (Nos. 39, 41, 64, 67 and 68).\n- The older symbols of the further labels of a setting (`hm_entry_aliases`) are in `hm_full_old_aliases`.",
                         "x-optimade-unit": "inapplicable",
                         "examples": [
                             "A b m 2",
@@ -7913,267 +8373,6 @@ The plain string value is stored in the corresponding unsuffixed property; this 
                     "latex": "\\mathit{P}\\,2_{1}/c",
                     "unicode": "P2\u2081/c"
                 }
-            ]
-        },
-        "hm_short_aliases_markup": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_short_aliases_markup",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Short Hermann-Mauguin alias markups",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_short_aliases_markup",
-                "label": "hm_short_aliases_markup_spacegroups"
-            },
-            "x-optimade-unit": "inapplicable",
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Display-oriented renderings corresponding element-by-element to the alternate short Hermann-Mauguin symbols in `hm_short_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.",
-            "items": {
-                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
-                "title": "String markups",
-                "x-optimade-type": "dictionary",
-                "x-optimade-definition": {
-                    "kind": "property",
-                    "version": "0.1.0",
-                    "format": "1.3",
-                    "name": "string_markups",
-                    "label": "string_markups_core"
-                },
-                "x-optimade-unit": "inapplicable",
-                "type": [
-                    "object",
-                    "null"
-                ],
-                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
-                "properties": {
-                    "html": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "HTML rendering of the sibling string."
-                    },
-                    "latex": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "LaTeX rendering of the sibling string."
-                    },
-                    "unicode": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Unicode rendering of the sibling string."
-                    }
-                },
-                "examples": [
-                    {
-                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
-                        "latex": "\\mathit{P}\\,2_{1}/c",
-                        "unicode": "P2\u2081/c"
-                    }
-                ]
-            },
-            "examples": [
-                [
-                    {
-                        "html": "<i>P</i> 1",
-                        "latex": "\\mathrm{P} 1",
-                        "unicode": "P 1"
-                    }
-                ]
-            ]
-        },
-        "hm_full_aliases_markup": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_full_aliases_markup",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Full Hermann-Mauguin alias markups",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_full_aliases_markup",
-                "label": "hm_full_aliases_markup_spacegroups"
-            },
-            "x-optimade-unit": "inapplicable",
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Display-oriented renderings corresponding element-by-element to the alternate full Hermann-Mauguin symbols in `hm_full_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.",
-            "items": {
-                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
-                "title": "String markups",
-                "x-optimade-type": "dictionary",
-                "x-optimade-definition": {
-                    "kind": "property",
-                    "version": "0.1.0",
-                    "format": "1.3",
-                    "name": "string_markups",
-                    "label": "string_markups_core"
-                },
-                "x-optimade-unit": "inapplicable",
-                "type": [
-                    "object",
-                    "null"
-                ],
-                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
-                "properties": {
-                    "html": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "HTML rendering of the sibling string."
-                    },
-                    "latex": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "LaTeX rendering of the sibling string."
-                    },
-                    "unicode": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Unicode rendering of the sibling string."
-                    }
-                },
-                "examples": [
-                    {
-                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
-                        "latex": "\\mathit{P}\\,2_{1}/c",
-                        "unicode": "P2\u2081/c"
-                    }
-                ]
-            },
-            "examples": [
-                [
-                    {
-                        "html": "<i>P</i> 1",
-                        "latex": "\\mathrm{P} 1",
-                        "unicode": "P 1"
-                    }
-                ]
-            ]
-        },
-        "hm_extended_aliases_markup": {
-            "$id": "https://schemas.httk.org/defs/v0.1/properties/spacegroups/hm_extended_aliases_markup",
-            "x-optimade-requirements": {
-                "support": "may",
-                "sortable": false,
-                "query-support": "none",
-                "response-level": "may"
-            },
-            "title": "Extended Hermann-Mauguin alias markups",
-            "x-optimade-type": "list",
-            "x-optimade-definition": {
-                "kind": "property",
-                "version": "0.1.0",
-                "format": "1.3",
-                "name": "hm_extended_aliases_markup",
-                "label": "hm_extended_aliases_markup_spacegroups"
-            },
-            "x-optimade-unit": "inapplicable",
-            "type": [
-                "array",
-                "null"
-            ],
-            "description": "Display-oriented renderings corresponding element-by-element to the alternate extended Hermann-Mauguin symbols in `hm_extended_aliases`.\n\nThe plain string values are stored in the corresponding unsuffixed alias list; this list only provides alternate markup forms for display.",
-            "items": {
-                "$id": "https://schemas.httk.org/defs/v0.1/properties/core/string_markups",
-                "title": "String markups",
-                "x-optimade-type": "dictionary",
-                "x-optimade-definition": {
-                    "kind": "property",
-                    "version": "0.1.0",
-                    "format": "1.3",
-                    "name": "string_markups",
-                    "label": "string_markups_core"
-                },
-                "x-optimade-unit": "inapplicable",
-                "type": [
-                    "object",
-                    "null"
-                ],
-                "description": "Strings with alternate markup and/or encoding for display rendering.\n\nThe object is intended for display-oriented variants only, a sibling property should be used for canonical plain string value.\n\n**Requirements/Conventions**:\n\n- It MUST be a dictionary with the following keys:\n\n    - **html**: OPTIONAL; String.\n      HTML rendering of the sibling string, using inline HTML elements where needed for typographic structure such as subscripts, superscripts, overlines, fractions, and line breaks.\n\n    - **latex**: OPTIONAL; String.\n      LaTeX rendering of the sibling string, suitable for use with a LaTeX or MathJax-like renderer.\n\n    - **unicode**: OPTIONAL; String.\n      Unicode rendering of the sibling string, using Unicode code points for display features where practical.",
-                "properties": {
-                    "html": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "HTML rendering of the sibling string."
-                    },
-                    "latex": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "LaTeX rendering of the sibling string."
-                    },
-                    "unicode": {
-                        "x-optimade-type": "string",
-                        "x-optimade-unit": "inapplicable",
-                        "type": [
-                            "string",
-                            "null"
-                        ],
-                        "description": "Unicode rendering of the sibling string."
-                    }
-                },
-                "examples": [
-                    {
-                        "html": "<i>P</i> 2<sub>1</sub>/<i>c</i>",
-                        "latex": "\\mathit{P}\\,2_{1}/c",
-                        "unicode": "P2\u2081/c"
-                    }
-                ]
-            },
-            "examples": [
-                [
-                    {
-                        "html": "<i>P</i> 1",
-                        "latex": "\\mathrm{P} 1",
-                        "unicode": "P 1"
-                    }
-                ]
             ]
         },
         "schoenflies_markup": {
