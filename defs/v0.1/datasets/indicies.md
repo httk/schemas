@@ -111,6 +111,51 @@ The spelling `indicies` (not `indices`) is part of the cross-repository contract
             "description": "Lookup into the collection `spacegroups`: maps each key to the zero-based position of its record in `data.spacegroups`.\nKeys: a SHA-256 key of the operation set (64 lowercase hexadecimal digits) following the httk symmetry-operation key recipe v1: the hash of the sorted, deduplicated serialization of every operation of `symops`, with exact integer matrices and exact translations reduced modulo 1; every record exactly once.",
             "properties": {}
         },
+        "index_hm_entry_to_spacegroups_per_hm_entry": {
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object"
+            ],
+            "description": "Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `hm_entry`; every record exactly once.",
+            "properties": {}
+        },
+        "index_setting_it_nc_to_spacegroups_per_hm_entry": {
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object"
+            ],
+            "description": "Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `setting_it_nc`; every record exactly once.",
+            "properties": {}
+        },
+        "index_hall_entry_to_spacegroups_per_hm_entry": {
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object"
+            ],
+            "description": "Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `hall_entry`. A Hall entry with two setting labels (three space group 68 settings) points to the record of its primary label, the label of its record in `spacegroups`, whose Wyckoff letters are those used by data keyed by Hall entry.",
+            "properties": {}
+        },
+        "index_it_number_to_std_spacegroups_per_hm_entry": {
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object"
+            ],
+            "description": "Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `it_number`; the record of the IT-standard setting of each IT number, as in `index_it_number_to_std_spacegroups`.",
+            "properties": {}
+        },
+        "index_it_number_to_spglib_default_spacegroups_per_hm_entry": {
+            "x-optimade-type": "dictionary",
+            "x-optimade-unit": "inapplicable",
+            "type": [
+                "object"
+            ],
+            "description": "Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `it_number`; the record of the setting spglib uses by default for each IT number (for a Hall setting with two labels, the record of its primary label), as in `index_it_number_to_spglib_default_spacegroups`.",
+            "properties": {}
+        },
         "index_hall_entry_to_spacegroup_symbols": {
             "x-optimade-type": "dictionary",
             "x-optimade-unit": "inapplicable",

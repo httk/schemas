@@ -16,7 +16,7 @@
         "array",
         "null"
     ],
-    "description": "Ordered table of crystallographic space-group setting records.\nEach item describes one concrete Hall/International Tables setting of a space group, including symbols, classifications, symmetry operations, asymmetric-unit information, Wyckoff positions, and related auxiliary data.\nThe companion top-level `indicies.index_hall_entry_to_spacegroups` lookup maps normalized Hall entries to indices in this list; it is not an entry property (see `/defs/v0.1/datasets/indicies`).\n\n**Requirements/Conventions**:\n\n- Items MUST be ordered in the same setting order as `spacegroup_symbols.json.gz`, with additional cctbx-only Hall settings kept in their IT-number block.\n- A single IT number can occur in several items.\n- The `setting_it_nc` property gives the corresponding International Tables `n:c` setting code when applicable.",
+    "description": "Ordered table of crystallographic space-group setting records.\nEach item describes one concrete Hall/International Tables setting of a space group, including symbols, classifications, symmetry operations, asymmetric-unit information, Wyckoff positions, and related auxiliary data.\nThe companion top-level `indicies.index_hall_entry_to_spacegroups` lookup maps normalized Hall entries to indices in this list; it is not an entry property (see `/defs/v0.1/datasets/indicies`).\n\n**Requirements/Conventions**:\n\n- Items MUST be ordered in the same setting order as `spacegroup_symbols.json.gz`, with additional cctbx-only Hall settings kept in their IT-number block.\n- A single IT number can occur in several items.\n- The `setting_it_nc` property gives the corresponding International Tables `n:c` setting code when applicable.\n- The collection `spacegroups_per_hm_entry` (dataset `symmetry_basics_hm_entry`) holds the same records with one item per H-M entry label of table A1.4.2.7 instead of one per Hall setting (530 items).\n  The three space group 68 Hall settings with two labels then have one item per label, each with the setting fields and Wyckoff letters of its label (see `/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters`), and its items carry neither `hm_entry_aliases` nor `setting_it_nc_aliases`.\n  It is indexed by `index_hm_entry_to_spacegroups_per_hm_entry` and the other `*_to_spacegroups_per_hm_entry` indices.",
     "items": {
         "$id": "https://schemas.httk.org/defs/v0.1/entrytypes/spacegroups",
         "x-optimade-type": "dictionary",
@@ -2648,14 +2648,14 @@
                     "array",
                     "null"
                 ],
-                "description": "Wyckoff letters of the positions of a Hall setting under each of its alias International Tables setting labels.\n\nThree Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (`68:1`/`68:1ba-c`, `68:1cab`/`68:1-cba`, `68:1bca`/`68:1a-cb`).\nThe symmetry operations are the same, but the conventional transforms to the standard setting differ between the two labels (see `/defs/v0.1/properties/transformations/aliases`), and since Wyckoff letters are transported through the published setting transform, so do the letters of some positions.\nThe record's own `wyckoff` letters are those of its primary label (`setting_it_nc`, `hm_entry`); this list gives, for each alias label, the letter every position carries under that label.\n\n**Requirements/Conventions**:\n\n- It is present only on the records of Hall settings with alias setting labels (the three settings above), and MUST be omitted, not empty, otherwise.\n- There is one item per alias label, in the order of `setting_it_nc_aliases` and `hm_entry_aliases`.\n- Each item MUST contain:\n\n    - **setting\\_it\\_nc** and **hm\\_entry**: the alias label.\n    - **transform\\_convention**: the rule that fixed the setting transform of the alias label.\n    - **letters**: one pair for every Wyckoff position of the record, with `letter`, the position's letter in this record (primary label), and `alias_letter`, its letter under the alias label.\n      The pairs are in the order of the `wyckoff` list (reverse alphabetical by `letter`, `\u03b1` first), every letter of the record occurs exactly once as `letter`, and the `alias_letter` values are a permutation of the same letters.\n\nExample: in `C c c a:1` (Hall `C 2 2 -1ac`) the positions `e` and `f`, and `c` and `d`, exchange their letters under the alias label `C c c b:1`; the other positions keep theirs.",
+                "description": "Wyckoff letters of the positions of a Hall setting under each of its other International Tables setting labels.\n\nThree Hall settings of space group 68 (origin choice 1) carry two International Tables setting labels each (`68:1`/`68:1ba-c`, `68:1cab`/`68:1-cba`, `68:1bca`/`68:1a-cb`).\nThe symmetry operations are the same, but the conventional transforms to the standard setting differ between the two labels (see `/defs/v0.1/properties/transformations/aliases`), and since Wyckoff letters are transported through the published setting transform, so do the letters of some positions.\nThe record's own `wyckoff` letters are those of its own label (`setting_it_nc`, `hm_entry`); this list gives, for each other label of the Hall setting, the letter every position carries under that label.\nIn a collection with one record per Hall setting (`spacegroups`) the record's label is the primary label and the list names the alias labels (`hm_entry_aliases`); in a collection with one record per label (`spacegroups_per_hm_entry`) each label has its own record, and the list of the alias label's record names the primary label.\n\n**Requirements/Conventions**:\n\n- It is present only on the records of Hall settings with alias setting labels (the three settings above), and MUST be omitted, not empty, otherwise.\n- There is one item per other label; where the record carries `setting_it_nc_aliases` and `hm_entry_aliases`, the items are in their order.\n- Each item MUST contain:\n\n    - **setting\\_it\\_nc** and **hm\\_entry**: the other label.\n    - **transform\\_convention**: the rule that fixed the setting transform of the other label.\n    - **letters**: one pair for every Wyckoff position of the record, with `letter`, the position's letter in this record, and `alias_letter`, its letter under the other label.\n      The pairs are in the order of the `wyckoff` list (reverse alphabetical by `letter`, `\u03b1` first), every letter of the record occurs exactly once as `letter`, and the `alias_letter` values are a permutation of the same letters.\n\nExample: in `C c c a:1` (Hall `C 2 2 -1ac`) the positions `e` and `f`, and `c` and `d`, exchange their letters under the alias label `C c c b:1`; the other positions keep theirs.",
                 "items": {
                     "x-optimade-type": "dictionary",
                     "x-optimade-unit": "inapplicable",
                     "type": [
                         "object"
                     ],
-                    "description": "Wyckoff letters under one alias setting label.",
+                    "description": "Wyckoff letters under one other setting label.",
                     "required": [
                         "setting_it_nc",
                         "hm_entry",
@@ -2744,14 +2744,14 @@
                             "type": [
                                 "array"
                             ],
-                            "description": "Pairs mapping each Wyckoff letter of the record to its letter under the alias label, in the order of the `wyckoff` list.",
+                            "description": "Pairs mapping each Wyckoff letter of the record to its letter under the other label, in the order of the `wyckoff` list.",
                             "items": {
                                 "x-optimade-type": "dictionary",
                                 "x-optimade-unit": "inapplicable",
                                 "type": [
                                     "object"
                                 ],
-                                "description": "The letter of one Wyckoff position in this record and under the alias label.",
+                                "description": "The letter of one Wyckoff position in this record and under the other label.",
                                 "required": [
                                     "letter",
                                     "alias_letter"
@@ -2763,7 +2763,7 @@
                                         "type": [
                                             "string"
                                         ],
-                                        "description": "Wyckoff letter of the position in this record, i.e. under the primary setting label."
+                                        "description": "Wyckoff letter of the position in this record, i.e. under the record's own setting label."
                                     },
                                     "alias_letter": {
                                         "x-optimade-type": "string",
@@ -2771,7 +2771,7 @@
                                         "type": [
                                             "string"
                                         ],
-                                        "description": "Wyckoff letter of the same position under the alias setting label of the containing item."
+                                        "description": "Wyckoff letter of the same position under the setting label of the containing item."
                                     }
                                 }
                             }

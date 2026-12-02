@@ -195,6 +195,51 @@ The spelling <code>indicies</code> (not <code>indices</code>) is part of the cro
 <span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups`: maps each key to the zero-based position of its record in `data.spacegroups`.\nKeys: a SHA-256 key of the operation set (64 lowercase hexadecimal digits) following the httk symmetry-operation key recipe v1: the hash of the sorted, deduplicated serialization of every operation of `symops`, with exact integer matrices and exact translations reduced modulo 1; every record exactly once."</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
 <span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"index_hm_entry_to_spacegroups_per_hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"object"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `hm_entry`; every record exactly once."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"index_setting_it_nc_to_spacegroups_per_hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"object"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `setting_it_nc`; every record exactly once."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"index_hall_entry_to_spacegroups_per_hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"object"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `hall_entry`. A Hall entry with two setting labels (three space group 68 settings) points to the record of its primary label, the label of its record in `spacegroups`, whose Wyckoff letters are those used by data keyed by Hall entry."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"index_it_number_to_std_spacegroups_per_hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"object"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `it_number`; the record of the IT-standard setting of each IT number, as in `index_it_number_to_std_spacegroups`."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">},</span>
+<span class="w">        </span><span class="nt">"index_it_number_to_spglib_default_spacegroups_per_hm_entry"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
+<span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"type"</span><span class="p">:</span><span class="w"> </span><span class="p">[</span>
+<span class="w">                </span><span class="s2">"object"</span>
+<span class="w">            </span><span class="p">],</span>
+<span class="w">            </span><span class="nt">"description"</span><span class="p">:</span><span class="w"> </span><span class="s2">"Lookup into the collection `spacegroups_per_hm_entry`: maps each key to the zero-based position of its record in `data.spacegroups_per_hm_entry`.\nKeys: `it_number`; the record of the setting spglib uses by default for each IT number (for a Hall setting with two labels, the record of its primary label), as in `index_it_number_to_spglib_default_spacegroups`."</span><span class="p">,</span>
+<span class="w">            </span><span class="nt">"properties"</span><span class="p">:</span><span class="w"> </span><span class="p">{}</span>
+<span class="w">        </span><span class="p">},</span>
 <span class="w">        </span><span class="nt">"index_hall_entry_to_spacegroup_symbols"</span><span class="p">:</span><span class="w"> </span><span class="p">{</span>
 <span class="w">            </span><span class="nt">"x-optimade-type"</span><span class="p">:</span><span class="w"> </span><span class="s2">"dictionary"</span><span class="p">,</span>
 <span class="w">            </span><span class="nt">"x-optimade-unit"</span><span class="p">:</span><span class="w"> </span><span class="s2">"inapplicable"</span><span class="p">,</span>

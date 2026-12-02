@@ -838,7 +838,7 @@
 
             * **[Wyckoff letters under alias setting labels](v0.1/properties/spacegroups/setting_alias_wyckoff_letters.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_alias_wyckoff_letters.md)
                 
-                Wyckoff letters of the positions of a Hall setting under each of its alias International Tables setting labels.
+                Wyckoff letters of the positions of a Hall setting under each of its other International Tables setting labels.
 
             * **[International Tables setting code n:c](v0.1/properties/spacegroups/setting_it_nc.md)** (property) - [`https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc`](https://schemas.httk.org/defs/v0.1/properties/spacegroups/setting_it_nc.md)
                 
